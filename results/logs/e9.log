@@ -1,0 +1,30 @@
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:606: SparseEfficiencyWarning: splu converted its input to CSC format
+  return splu(A).solve
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_matfuncs.py:707: SparseEfficiencyWarning: spsolve is more efficient when sparse b is in the CSC matrix format
+  return spsolve(Q, P)
+compiegne 3 1 {'two_qubit_gates': 496, 'ideal_P_optimal': np.float64(0.6738), 'device_P_valid': 0.1973, 'device_P_optimal': 0.1123, 'device_P_optimal_given_valid': 0.5693}
+compiegne 3 2 {'two_qubit_gates': 1048, 'ideal_P_optimal': np.float64(0.7209), 'device_P_valid': 0.043, 'device_P_optimal': 0.0195, 'device_P_optimal_given_valid': 0.4545}
+compiegne 4 1 {'two_qubit_gates': 2293, 'ideal_P_optimal': np.float64(0.0702), 'device_P_valid': 0.0, 'device_P_optimal': 0, 'device_P_optimal_given_valid': nan}
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:606: SparseEfficiencyWarning: splu converted its input to CSC format
+  return splu(A).solve
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_matfuncs.py:707: SparseEfficiencyWarning: spsolve is more efficient when sparse b is in the CSC matrix format
+  return spsolve(Q, P)
+merzbach 3 1 {'two_qubit_gates': 496, 'ideal_P_optimal': np.float64(0.673), 'device_P_valid': 0.1992, 'device_P_optimal': 0.1143, 'device_P_optimal_given_valid': 0.5735}
+merzbach 3 2 {'two_qubit_gates': 1048, 'ideal_P_optimal': np.float64(0.8126), 'device_P_valid': 0.0469, 'device_P_optimal': 0.0225, 'device_P_optimal_given_valid': 0.4792}
+merzbach 4 1 {'two_qubit_gates': 2293, 'ideal_P_optimal': np.float64(0.0728), 'device_P_valid': 0.0, 'device_P_optimal': 0, 'device_P_optimal_given_valid': nan}
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:606: SparseEfficiencyWarning: splu converted its input to CSC format
+  return splu(A).solve
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_matfuncs.py:707: SparseEfficiencyWarning: spsolve is more efficient when sparse b is in the CSC matrix format
+  return spsolve(Q, P)
+boves 3 1 {'two_qubit_gates': 496, 'ideal_P_optimal': np.float64(0.3543), 'device_P_valid': 0.1943, 'device_P_optimal': 0.0586, 'device_P_optimal_given_valid': 0.3015}
+boves 3 2 {'two_qubit_gates': 1048, 'ideal_P_optimal': np.float64(0.5851), 'device_P_valid': 0.0381, 'device_P_optimal': 0.0146, 'device_P_optimal_given_valid': 0.3846}
+boves 4 1 {'two_qubit_gates': 2293, 'ideal_P_optimal': 0, 'device_P_valid': 0.0, 'device_P_optimal': 0, 'device_P_optimal_given_valid': nan}
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:606: SparseEfficiencyWarning: splu converted its input to CSC format
+  return splu(A).solve
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_matfuncs.py:707: SparseEfficiencyWarning: spsolve is more efficient when sparse b is in the CSC matrix format
+  return spsolve(Q, P)
+nelson 3 1 {'two_qubit_gates': 496, 'ideal_P_optimal': np.float64(0.6712), 'device_P_valid': 0.1973, 'device_P_optimal': 0.1162, 'device_P_optimal_given_valid': 0.5891}
+nelson 3 2 {'two_qubit_gates': 1048, 'ideal_P_optimal': np.float64(0.7158), 'device_P_valid': 0.0391, 'device_P_optimal': 0.0205, 'device_P_optimal_given_valid': 0.525}
+nelson 4 1 {'two_qubit_gates': 2293, 'ideal_P_optimal': np.float64(0.0691), 'device_P_valid': 0.0, 'device_P_optimal': 0, 'device_P_optimal_given_valid': nan}
+wrote results/e9_hardware.csv (12 rows)
+python3 -u e9_hardware.py  14779.62s user 322.55s system 758% cpu 33:10.71 total
