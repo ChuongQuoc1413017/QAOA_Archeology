@@ -63,5 +63,4 @@ All random seeds are fixed (`experiments/common.py: SEED = 2026`).
 | mississippi | Central Mississippi Valley, USA (Lipo et al. 2015) | 20 | none |
 | munsingen | Münsingen-Rain, Switzerland (Hodson 1968) | 59 | none |
 
-Licence: MIT for the code, CC BY 4.0 for `results/` and `figures/` (see `LICENSE`); the datasets are not redistributed. Cite via `CITATION.cff`; `.zenodo.json` holds the metadata for a Zenodo DOI (connect the GitHub repository to Zenodo and make a release; check the author name and add an ORCID first)
-with the author list before archiving on Zenodo.
+Licence: MIT for the code, CC BY 4.0 for `results/` and `figures/` (see `LICENSE`); the datasets are not redistributed. Cite via `CITATION.cff`.
