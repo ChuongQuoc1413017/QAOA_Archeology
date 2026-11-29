@@ -265,6 +265,42 @@ c7.groupby(["scope", "method"]).agg(mean_gap_pct=("gap_pct", "mean"), max_gap_pc
 """)
 t("baselines")
 
+md("## 5d. Review follow-ups: proofs, mixer design, stability, classical time-to-solution, penalty, noise-aware training, harder data")
+t("theory")
+code(r"""
+e10 = R("e10_mixer_design")
+display(e10[(e10.start == "uniform")].groupby(["objective", "mixer", "p", "n"]).agg(
+    P_optimal=("P_optimal", "median"), cnots=("cnots", "first")).unstack("n").round(4))
+e10[e10.p == 3].groupby(["objective", "mixer", "start", "n"]).P_optimal.median().unstack("n")
+""")
+t("mixer_design")
+code(r"""
+e11a = R("e11_x_vs_xy_subsets"); e11b = R("e11_multistart")
+s0 = e11a[e11a.start == 0]
+display(s0.groupby(["mixer", "objective", "p"]).agg(P_valid=("P_valid", "mean"), P_optimal_mean=("P_optimal", "mean"),
+        P_optimal_min=("P_optimal", "min"), beats_random=("P_optimal", lambda v: (v > 2 / 24).mean())).round(4))
+st = e11b[e11b.p == 3].groupby(["dataset", "objective"]).P_optimal
+display(pd.DataFrame(dict(mean=st.mean(), sd=st.std(), lo=st.quantile(.025), hi=st.quantile(.975), runs=st.size())).round(4))
+""")
+t("stability")
+code(r"""
+figs.fig9_tts(); plt.show()
+pen = R("e12_penalty_sensitivity")
+pen.groupby(["objective", "factor"]).agg(valid_reads=("valid_reads", "mean"), mean_gap_pct=("gap_pct", "mean")).round(3)
+""")
+t("tts")
+t("penalty")
+code(r"""
+R("e13_noise_aware").drop(columns="params").round(4)
+""")
+t("noise_aware")
+code(r"""
+e14 = R("e14_difficulty")
+display(e14[e14.type_frac == 1].groupby(["dataset", "sample_frac", "method"]).abs_tau_b.mean().unstack("method").round(3))
+e14[e14.sample_frac == 1].groupby(["type_frac", "method"]).abs_tau_b.mean().unstack("method").round(3)
+""")
+t("difficulty")
+
 md("## 6. Application datasets (no ground truth): the sequences the method proposes")
 code(r"""
 for key in ["farah", "mississippi", "munsingen"]:

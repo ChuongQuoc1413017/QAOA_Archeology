@@ -295,4 +295,134 @@ Section 4: break-even needs p₂ ≈ 10⁻⁴ or lower at n ≥ 8, an order of m
 gates. The same script runs on real IBM hardware with the user's own account
 (`python e9_hardware.py --ibm ibm_fez`).
 """,
+
+    theory=r"""
+**Proposition 1 (sufficient penalty).** All couplings of the seriation QUBO are non-negative; for the global
+criteria this holds because h is shifted. Write H(x) = A·P(x) + C(x) + c₀, where P counts squared row and column
+violations (an integer, 0 exactly on valid orderings and ≥ 1 otherwise) and C(x) ≥ 0.
+
+If A > C(π) for any valid ordering π, then every infeasible x has H(x) ≥ A + c₀ > H(π). So every global minimiser
+is a valid ordering, and its energy equals the criterion optimum. `qubo.penalty_bound` computes the bound from the
+spectral ordering. Exhaustive enumeration of all 2^(n²) states for n = 3, 4 and three criteria confirms it
+(unit test).
+
+The review's distinction matters here: a penalty that guarantees correctness is not the penalty that is best for
+search (Section 5d).
+
+**Proposition 2 (mixer connectivity).** The full swap mixer applies every transposition of two positions. The
+adjacent mixer applies only the transpositions (t, t+1). Both sets generate the symmetric group, so the graph
+their moves induce on the n! orderings is connected, and the XY-QAOA can reach every ordering. Breadth-first
+search over the implemented partner maps confirms this for n = 3–7 (unit test).
+
+**Noise-model verification.** Two unit tests check the noise code:
+
+- The Pauli-trajectory average converges to the exact density-matrix depolarising channel (Kraus form, PennyLane
+  `default.mixed`) within 4 standard errors, on a circuit where noise changes the output by more than 0.01.
+- The readout model equals the tensor product of independent bit-flip channels exactly.
+
+The E4 simulation is therefore described precisely as trajectory sampling of the depolarising channel, followed
+by an exact probability-level readout channel. It is not shot-level hardware sampling; E9 and E13 provide that.
+""",
+    mixer_design=r"""
+**Mixer design and start state (E10, 50 Zuni instances, n = 4–8).**
+
+- **Adjacent vs full mixer.** The adjacent swap mixer, which only swaps neighbouring positions, needs 1.8–3.3×
+  fewer two-qubit gates per layer than the full swap mixer. At equal depth it finds the optimum less often. At an
+  equal two-qubit-gate budget the two are statistically indistinguishable: adjacent at depth 2 against full at
+  depth 1 wins 59 of 100 paired instances, with a median ratio of P(optimal) of 1.1–1.6 at n = 5–7 (Wilcoxon
+  p = 0.38). The adjacent mixer is therefore the better hardware choice, but it is not a new algorithmic
+  advantage.
+- **Start state.** Starting from one valid ordering, which hardware can prepare with X gates, fails. When the
+  start is the spectral ordering and that ordering is not already optimal, energy-based training keeps the start
+  (the mixer angles go to zero) and P(optimal) stays near 0. A random start ordering does no better.
+- **What this means.** The uniform superposition over orderings is essential. Its efficient preparation is the
+  main open engineering problem, which matches the n = 4 device result of E9.
+""",
+    tts=r"""
+**Classical time-to-solution (E12).** Cost queries are needed to find the optimum with 99 % probability, on the
+53 E3 scaling instances. The classical heuristics (simulated annealing, tabu search and parallel tempering, all
+working on orderings) run 50 times per budget.
+
+XY-QAOA is counted at its most favourable: ideal circuits, with training and state preparation excluded.
+
+- **Small problems.** At n = 4–5 it needs the fewest queries: 15 and 39 shots under inertia, against 18 and 50 for
+  tabu search.
+- **Crossover.** From n ≈ 6–7 the classical heuristics take over.
+- **n = 9.** Under inertia, XY-QAOA needs about 11,300 shots against about 1,500 for the best heuristic; under
+  path, about 164,000 against about 3,600.
+
+The quantum query count grows much faster with n than the classical one, so there is no quantum advantage in
+this sense, even before training costs.
+""",
+    penalty=r"""
+**Penalty sensitivity of QUBO annealing (E12).** Four full datasets and 10 Zuni n = 8 instances were annealed
+with A = f × the Proposition-1 bound:
+
+- **f ≤ 0.1:** no valid reads at all.
+- **f = 0.25:** inertia 87 % valid reads, path 13 %.
+- **f ≥ 0.5:** 100 % valid reads.
+- **Solution quality falls as A grows** above that point. At the provable bound (f = 1) the best ordering is on
+  average 4.5 % (inertia) and 11 % (path) above the optimum. At f = 2 it is 5 % and 16 %.
+
+The heuristic rule used in E1 gives the smallest gaps (2.4–2.7 %) at the price of some invalid reads.
+Correctness and searchability pull in opposite directions; this is why we report both.
+""",
+    difficulty=r"""
+**Harder versions of the real datasets (E14; no synthetic data).** Difficulty was raised by thinning the sherd
+counts and by dropping artefact types.
+
+- **Nelson.** The path optimum's lead over CA disappears as samples shrink: from 0.911 at full counts to 0.704 at
+  5 % of the sherds, where all methods are about equal. The inertia optimum declines more smoothly
+  (0.867 → 0.701).
+- **Zuni.** The path optimum is poor at every sample size (0.22–0.54). CA and inertia degrade together
+  (0.95 → 0.74 and 0.87 → 0.68).
+- **Dropping types.** With 25 % of types removed, inertia stays the most accurate method (0.879, against 0.862 for
+  CA). With half the types removed, all methods converge (0.75–0.79).
+
+The local path criterion is the least robust to sparse data. That supports using a global criterion as the
+default.
+""",
+    stability=r"""
+**Stability (E11).**
+
+**Many sub-problems instead of one hand-picked subset.** We used 18 random 4-assemblage sub-problems (3 from each
+ground-truth dataset), both criteria and depth p ≤ 3.
+
+- **XY beats X everywhere.** The XY mixer beats the X mixer in all 36 paired comparisons (Wilcoxon p ≈ 3·10⁻¹¹).
+- **The X mixer never beats random guessing.** It keeps P(valid) ≤ 0.13 under path and below 10⁻³ under inertia,
+  where the penalty dominates the normalised cost layer. Its P(optimal) is at most 0.05, against the 2/4! = 0.083
+  baseline.
+- **XY at depth 3** reaches a mean P(optimal) of 0.53 (range 0.14–1.0) and beats the baseline on every
+  sub-problem.
+
+**Training restarts.** Random restarts change XY's P(optimal) noticeably (s.d. up to 0.16 on a subset). For whole
+datasets, 20 random restarts per configuration (Compiègne, Merzbach, Boves; depth 3) give:
+
+| Dataset, criterion | Mean P(optimal) over 20 restarts (s.d.) | Grid-search start (E3) |
+|---|---|---|
+| Compiègne, inertia | 0.36 (0.05) | 0.35 |
+| Compiègne, path | 0.25 (0.16) | 0.15 |
+| Merzbach, inertia | 0.061 (0.016) | 0.057 |
+| Merzbach, path | 0.0043 (0.0045) | 0.0002 |
+| Boves, inertia | 0.0088 (0.0042) | 0.0065 |
+| Boves, path | 0.0024 (0.0033) | 0.0002 |
+
+The single grid-search start of E3 always landed at the bottom of the restart range. **The E3 values are
+therefore conservative lower bounds.** The main comparison does not depend on the start: inertia beats path on
+every dataset, by a factor of 1.4–14 in mean P(optimal).
+""",
+    noise_aware=r"""
+**Noise-aware training (E13).** Setup: n = 3 sub-problems of Merzbach and Nelson, depth 1–2, the hardware start
+state, and the E4 depolarising and readout model simulated exactly as a density matrix. COBYLA minimised the
+post-selected expected cost directly under noise (40 evaluations, starting from the noise-free angles).
+
+- **No measurable gain.** Over all 8 cases (2 datasets × 2 depths × p₂ = 10⁻³ and 3·10⁻³), P(optimal) changes by
+  at most 0.002, and P(optimal | valid) by at most 0.008.
+- **Why.** Depolarising noise contracts the output towards uniform without moving the optimal angles, so
+  noise-free training followed by noisy execution is adequate under this noise model.
+- **Depth matters more than training.** At p₂ = 3·10⁻³, depth 1 beats depth 2 in raw P(optimal) (0.35 against
+  0.21–0.24), because the extra layer costs more fidelity than it adds.
+- **Untested here.** Coherent errors and crosstalk could make noise-aware training useful; they are outside this
+  model.
+""",
 )

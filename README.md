@@ -8,7 +8,7 @@ returns a relative chronology, with classical, annealing, gate-based QAOA and hy
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q tests             # 42 tests, ~15 s (includes subspace == PennyLane circuit check)
+python -m pytest -q tests             # 57 tests, ~10 s (includes subspace == PennyLane circuit check)
 cd experiments
 python e1_benchmarks.py               # all methods x 9 datasets, bootstrap, dissimilarity sensitivity
 python e3_qaoa.py                     # XY-QAOA on full datasets (n=5-10), scaling, X vs XY at n=4
@@ -20,6 +20,11 @@ python e7_baselines.py                # stronger baselines: classical window heu
 python e8_landscape.py                # landscape statistics (autocorrelation, local minima, FDC) vs QAOA gain (~10 s)
 python e9_hardware.py                 # XY-QAOA compiled for IBM Fez, sampled on its calibrated noise model (~20 min)
 # python e9_hardware.py --ibm ibm_fez   # same circuits on real IBM hardware (your own saved IBM Quantum account)
+python e10_mixer_design.py            # full vs adjacent swap mixer, uniform vs single-ordering start (~20 min)
+python e11_stability.py               # X vs XY over 18 random subsets; 20 training restarts per dataset (~1.5 h)
+python e12_tts_penalty.py             # classical time-to-solution (SA, tabu, PT) and penalty sweep (~3 min)
+python e13_noise_aware.py             # noise-free vs noise-aware training, density-matrix noise (~1 h)
+python e14_difficulty.py              # thinned counts and dropped types on the real datasets (~1 min)
 python make_figures.py                # Figs 2-6 as PDF + 600-dpi PNG in figures/
 cd .. && jupyter nbconvert --to notebook --execute --inplace quantum_seriation_benchmark.ipynb
 ```
@@ -58,4 +63,5 @@ All random seeds are fixed (`experiments/common.py: SEED = 2026`).
 | mississippi | Central Mississippi Valley, USA (Lipo et al. 2015) | 20 | none |
 | munsingen | Münsingen-Rain, Switzerland (Hodson 1968) | 59 | none |
 
-Licence: MIT for the code, CC BY 4.0 for `results/` and `figures/` (see `LICENSE`); the datasets are not redistributed.
+Licence: MIT for the code, CC BY 4.0 for `results/` and `figures/` (see `LICENSE`); the datasets are not redistributed. Cite via `CITATION.cff`; `.zenodo.json` holds the metadata for a Zenodo DOI (connect the GitHub repository to Zenodo and make a release; check the author name and add an ORCID first)
+with the author list before archiving on Zenodo.

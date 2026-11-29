@@ -371,8 +371,39 @@ def fig8_landscape():
     return save(fig, "fig8_landscape")
 
 
+# --------------------------------------------------------------------------------------------- Fig 9
+def fig9_tts(t=None, sc=None):
+    t = pd.read_csv(RES / "e12_classical_tts.csv") if t is None else t
+    sc = pd.read_csv(RES / "e3_xyqaoa_scaling.csv") if sc is None else sc
+    q = (sc.groupby(["n", "instance", "objective"]).shots_for_99pct.min().reset_index()
+           .rename(columns={"shots_for_99pct": "tts99"}).assign(solver="qaoa"))
+    a = pd.concat([t, q])
+    sty = {"qaoa": ("XY-QAOA, ideal (training and state preparation excluded)", PAL[5], "o", "-"),
+           "tabu": ("Tabu search", PAL[1], "s", "--"), "sa": ("Simulated annealing", PAL[6], "D", "--"),
+           "pt": ("Parallel tempering", PAL[0], "^", "--"), "random": ("Random sampling", GREY, "v", ":")}
+    with mpl.rc_context(STYLE):
+        fig, axes = plt.subplots(1, 2, figsize=(FULL, 68 * MM), sharey=True)
+        for ax, obj, letter in zip(axes, ["path", "inertia"], "ab"):
+            g = a[a.objective == obj]
+            for sv, (label, c, mk, ls) in sty.items():
+                h = g[g.solver == sv].groupby("n").tts99
+                med = h.median()
+                ax.errorbar(med.index, med, yerr=[(med - h.quantile(.25)).clip(lower=0), (h.quantile(.75) - med).clip(lower=0)],
+                            fmt=mk, ls=ls, color=c, mfc=c if ls == "-" else "white", mec=c, ms=4, lw=1.1, elinewidth=0.7,
+                            label=label)
+            ax.set_yscale("log")
+            ax.set_xticks(range(4, 10))
+            ax.set_xlabel(r"Assemblages, $n$")
+            ax.set_title(rf"$\bf{{({letter})}}$   {obj.capitalize()} criterion", loc="left", pad=6)
+        axes[0].set_ylabel("Cost queries (shots) for 99% chance\nof finding the optimum (median, IQR)")
+        h, l = axes[0].get_legend_handles_labels()
+        fig.legend(h, l, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0), borderaxespad=0.2)
+        fig.tight_layout(w_pad=1.5)
+    return save(fig, "fig9_tts")
+
+
 def main():
-    for f in (fig2_bootstrap, fig3_zuni, fig4_scaling, fig5_noise, fig6_fair_qlns, fig7_baselines, fig8_landscape):
+    for f in (fig2_bootstrap, fig3_zuni, fig4_scaling, fig5_noise, fig6_fair_qlns, fig7_baselines, fig8_landscape, fig9_tts):
         plt.close(f())
         print("wrote", f.__name__)
 
