@@ -1,0 +1,13 @@
+nelson done
+merzbach done
+compiegne done
+boves done
+bornholm done
+zuni done
+munsingen done
+mississippi done
+farah done
+wrote results/e1_benchmarks.csv (82 rows)
+wrote results/e1_bootstrap.csv (2575 rows)
+wrote results/e1_dissimilarity_sensitivity.csv (30 rows)
+python3 -u e1_benchmarks.py  1338.65s user 385.80s system 403% cpu 7:06.98 total

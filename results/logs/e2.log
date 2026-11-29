@@ -1,0 +1,10 @@
+size 8 done
+size 12 done
+size 16 done
+size 20 done
+wrote results/e2_zuni_instances.csv (2000 rows)
+wrote results/e2_zuni_xyqaoa_n8.csv (300 rows)
+
+real	49m54.145s
+user	223m3.875s
+sys	40m57.265s

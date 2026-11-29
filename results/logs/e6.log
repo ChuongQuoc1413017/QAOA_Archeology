@@ -1,0 +1,13 @@
+shared angles {'params': [np.float64(3.82198), np.float64(5.990292), np.float64(2.762568), np.float64(2.959)], 'train_windows': 30, 'train_expectation_evals': 12210, 'train_budget_queries': 1221000, 'shots_per_expectation': 100, 'k': 6, 'p': 2, 'shots': 32, 'objective': 'inertia', 'train_sets': ['munsingen', 'mississippi', 'farah']}
+size 8 done
+size 12 done
+size 16 done
+size 20 done
+wrote results/e6_fair_qlns_zuni.csv (2000 rows)
+farah done
+mississippi done
+zuni done
+munsingen done
+bornholm done
+wrote results/e6_fair_qlns_large.csv (60 rows)
+python3 -u e6_fair_qlns.py  1239.68s user 718.88s system 851% cpu 3:49.93 total

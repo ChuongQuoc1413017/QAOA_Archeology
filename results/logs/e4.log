@@ -1,0 +1,5 @@
+nelson noise done
+merzbach noise done
+wrote results/e4_noise_trajectories_n4.csv (60 rows)
+wrote results/e4_error_budget.csv (30 rows)
+python3 -u e4_noise.py  942.96s user 40.26s system 49% cpu 33:16.98 total

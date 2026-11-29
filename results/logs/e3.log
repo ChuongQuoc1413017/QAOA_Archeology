@@ -1,0 +1,44 @@
+compiegne path p 1 0.033 2.0
+compiegne path p 2 0.0841 5.0
+compiegne path p 3 0.1501 9.0
+compiegne path p 4 0.1717 10.3
+compiegne inertia p 1 0.0903 5.4
+compiegne inertia p 2 0.2073 12.4
+compiegne inertia p 3 0.3459 20.8
+compiegne inertia p 4 0.418 25.1
+merzbach path p 1 0.0002 3.1
+merzbach path p 2 0.0002 4.3
+merzbach path p 3 0.0002 5.0
+merzbach path p 4 0.0003 5.7
+merzbach inertia p 1 0.0046 91.9
+merzbach inertia p 2 0.0257 517.7
+merzbach inertia p 3 0.0571 1151.5
+merzbach inertia p 4 0.0866 1746.8
+boves path p 1 0.0001 2.5
+boves path p 2 0.0002 4.2
+boves path p 3 0.0002 4.8
+boves path p 4 0.0003 5.1
+boves inertia p 1 0.0011 22.5
+boves inertia p 2 0.003 60.2
+boves inertia p 3 0.0065 131.8
+boves inertia p 4 0.0096 194.3
+nelson path p 1 0.0 22.2
+nelson path p 2 0.0001 101.7
+nelson path p 3 0.0002 281.4
+nelson inertia p 1 0.0 41.1
+nelson inertia p 2 0.0002 382.4
+nelson inertia p 3 0.0004 685.9
+wrote results/e3_xyqaoa_full_datasets.csv (30 rows)
+scaling n 4 done
+scaling n 5 done
+scaling n 6 done
+scaling n 7 done
+scaling n 8 done
+scaling n 9 done
+wrote results/e3_xyqaoa_scaling.csv (318 rows)
+compiegne mixers done
+merzbach mixers done
+boves mixers done
+nelson mixers done
+wrote results/e3_mixer_comparison_n4.csv (24 rows)
+python3 -u e3_qaoa.py  7415.30s user 2350.36s system 218% cpu 1:14:25.43 total

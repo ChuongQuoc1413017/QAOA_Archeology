@@ -1,0 +1,21 @@
+{
+  "params": [
+    3.82198,
+    5.990292,
+    2.762568,
+    2.959
+  ],
+  "train_windows": 30,
+  "train_expectation_evals": 12210,
+  "train_budget_queries": 1221000,
+  "shots_per_expectation": 100,
+  "k": 6,
+  "p": 2,
+  "shots": 32,
+  "objective": "inertia",
+  "train_sets": [
+    "munsingen",
+    "mississippi",
+    "farah"
+  ]
+}

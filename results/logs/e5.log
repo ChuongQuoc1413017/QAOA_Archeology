@@ -1,0 +1,35 @@
+farah inertia spectral done
+farah inertia random0 done
+farah inertia random1 done
+farah path spectral done
+farah path random0 done
+farah path random1 done
+mississippi inertia spectral done
+mississippi inertia random0 done
+mississippi inertia random1 done
+mississippi path spectral done
+mississippi path random0 done
+mississippi path random1 done
+zuni inertia spectral done
+zuni inertia random0 done
+zuni inertia random1 done
+zuni path spectral done
+zuni path random0 done
+zuni path random1 done
+munsingen inertia spectral done
+munsingen inertia random0 done
+munsingen inertia random1 done
+munsingen path spectral done
+munsingen path random0 done
+munsingen path random1 done
+bornholm inertia spectral done
+bornholm inertia random0 done
+bornholm inertia random1 done
+bornholm path spectral done
+bornholm path random0 done
+bornholm path random1 done
+wrote results/e5_qlns_large.csv (110 rows)
+
+real	76m59.224s
+user	286m12.448s
+sys	70m36.189s

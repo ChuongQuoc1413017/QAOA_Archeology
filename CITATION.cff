@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: "If you use this software or its benchmark results, please cite it as below."
+title: "qseriate: quantum optimisation for archaeological seriation, with a multi-continent benchmark"
+type: software
+version: 0.5.0
+date-released: 2026-11-29
+license: MIT
+authors:
+  # TODO before release: check the name order and add your ORCID (orcid: "https://orcid.org/...").
+  - given-names: "Quoc"
+    family-names: "Chuong"
+    affiliation: "Duy Tan University"
+keywords:
+  - seriation
+  - archaeology
+  - relative chronology
+  - QUBO
+  - QAOA
+  - XY mixer
+  - quantum optimisation
+  - large-neighbourhood search
+references:
+  - type: article
+    authors: [{family-names: "Peeples", given-names: "Matthew A."}, {family-names: "Schachner", given-names: "Gregson"}]
+    title: "Refining correspondence analysis-based ceramic seriation of regional data sets"
+    journal: "Journal of Archaeological Science"
+    volume: 39
+    issue: 8
+    start: 2818
+    end: 2827
+    year: 2012
+    doi: "10.1016/j.jas.2012.04.040"
+  - type: article
+    authors: [{family-names: "Crema", given-names: "Enrico R."}, {family-names: "Kandler", given-names: "Anne"}, {family-names: "Shennan", given-names: "Stephen"}]
+    title: "Revealing patterns of cultural transmission from frequency data: equilibrium and non-equilibrium assumptions"
+    journal: "Scientific Reports"
+    volume: 6
+    start: 39122
+    year: 2016
+    doi: "10.1038/srep39122"
+  - type: article
+    authors: [{family-names: "Lipo", given-names: "Carl P."}, {family-names: "Madsen", given-names: "Mark E."}, {family-names: "Dunnell", given-names: "Robert C."}]
+    title: "A theoretically-sufficient and computationally-practical technique for deterministic frequency seriation"
+    journal: "PLOS ONE"
+    volume: 10
+    issue: 4
+    start: e0124942
+    year: 2015
+    doi: "10.1371/journal.pone.0124942"
+  - type: article
+    authors: [{family-names: "Lacroix", given-names: "M. C."}]
+    title: "La céramique médiévale du site des Hallettes à Compiègne (Oise)"
+    journal: "Revue archéologique de Picardie"
+    year: 1997
+    doi: "10.3406/pica.1997.1945"
+  - type: article
+    authors: [{family-names: "Nelson", given-names: "Nels C."}]
+    title: "Chronology of the Tano ruins, New Mexico"
+    journal: "American Anthropologist"
+    volume: 18
+    issue: 2
+    start: 159
+    end: 180
+    year: 1916
