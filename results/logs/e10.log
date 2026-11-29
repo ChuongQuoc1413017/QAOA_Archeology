@@ -1,0 +1,10 @@
+n 4 done
+n 5 done
+n 6 done
+/Users/chuongquoc/Desktop/Duy Tan/Archeology/qseriate/subspace.py:245: RuntimeWarning: overflow encountered in scalar divide
+  shots_for_99pct=float(np.ceil(np.log(0.01) / np.log1p(-p_opt))) if 0 < p_opt < 1 else 1.0)
+n 7 done
+n 8 done
+n 9 done
+wrote results/e10_mixer_design.csv (1800 rows)
+python3 -u e10_mixer_design.py  3255.85s user 875.19s system 398% cpu 17:15.36 total

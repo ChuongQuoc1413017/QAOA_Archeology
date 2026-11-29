@@ -1,0 +1,26 @@
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:606: SparseEfficiencyWarning: splu converted its input to CSC format
+  return splu(A).solve
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_matfuncs.py:707: SparseEfficiencyWarning: spsolve is more efficient when sparse b is in the CSC matrix format
+  return spsolve(Q, P)
+merzbach 1 0.001 noise-free training {'P_valid': 0.809, 'P_optimal': 0.5398, 'P_optimal_given_valid': 0.6672}
+merzbach 1 0.001 noise-aware training {'P_valid': 0.8088, 'P_optimal': 0.5398, 'P_optimal_given_valid': 0.6674}
+merzbach 1 0.003 noise-free training {'P_valid': 0.5313, 'P_optimal': 0.3461, 'P_optimal_given_valid': 0.6515}
+merzbach 1 0.003 noise-aware training {'P_valid': 0.531, 'P_optimal': 0.3458, 'P_optimal_given_valid': 0.6514}
+merzbach 2 0.001 noise-free training {'P_valid': 0.6844, 'P_optimal': 0.5371, 'P_optimal_given_valid': 0.7847}
+merzbach 2 0.001 noise-aware training {'P_valid': 0.6841, 'P_optimal': 0.5363, 'P_optimal_given_valid': 0.784}
+merzbach 2 0.003 noise-free training {'P_valid': 0.3261, 'P_optimal': 0.2382, 'P_optimal_given_valid': 0.7303}
+merzbach 2 0.003 noise-aware training {'P_valid': 0.3257, 'P_optimal': 0.2384, 'P_optimal_given_valid': 0.732}
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:606: SparseEfficiencyWarning: splu converted its input to CSC format
+  return splu(A).solve
+/Users/chuongquoc/anaconda3/lib/python3.13/site-packages/scipy/sparse/linalg/_matfuncs.py:707: SparseEfficiencyWarning: spsolve is more efficient when sparse b is in the CSC matrix format
+  return spsolve(Q, P)
+nelson 1 0.001 noise-free training {'P_valid': 0.8084, 'P_optimal': 0.5381, 'P_optimal_given_valid': 0.6657}
+nelson 1 0.001 noise-aware training {'P_valid': 0.8086, 'P_optimal': 0.5385, 'P_optimal_given_valid': 0.666}
+nelson 1 0.003 noise-free training {'P_valid': 0.5314, 'P_optimal': 0.3447, 'P_optimal_given_valid': 0.6488}
+nelson 1 0.003 noise-aware training {'P_valid': 0.5314, 'P_optimal': 0.3448, 'P_optimal_given_valid': 0.6488}
+nelson 2 0.001 noise-free training {'P_valid': 0.6846, 'P_optimal': 0.4742, 'P_optimal_given_valid': 0.6927}
+nelson 2 0.001 noise-aware training {'P_valid': 0.6846, 'P_optimal': 0.4746, 'P_optimal_given_valid': 0.6932}
+nelson 2 0.003 noise-free training {'P_valid': 0.3269, 'P_optimal': 0.2121, 'P_optimal_given_valid': 0.6489}
+nelson 2 0.003 noise-aware training {'P_valid': 0.3259, 'P_optimal': 0.214, 'P_optimal_given_valid': 0.6565}
+wrote results/e13_noise_aware.csv (16 rows)
+python3 -u e13_noise_aware.py  1239.51s user 84.49s system 86% cpu 25:22.05 total

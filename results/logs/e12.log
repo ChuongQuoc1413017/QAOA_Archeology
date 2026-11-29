@@ -1,0 +1,70 @@
+B: compiegne done
+B: merzbach done
+B: boves done
+B: nelson done
+B: zuni8-0 done
+B: zuni8-1 done
+B: zuni8-2 done
+B: zuni8-3 done
+B: zuni8-4 done
+B: zuni8-5 done
+B: zuni8-6 done
+B: zuni8-7 done
+B: zuni8-8 done
+B: zuni8-9 done
+wrote results/e12_penalty_sensitivity.csv (224 rows)
+A: n 4 instance 0 done
+A: n 4 instance 1 done
+A: n 4 instance 2 done
+A: n 4 instance 3 done
+A: n 4 instance 4 done
+A: n 4 instance 5 done
+A: n 4 instance 6 done
+A: n 4 instance 7 done
+A: n 4 instance 8 done
+A: n 4 instance 9 done
+A: n 5 instance 0 done
+A: n 5 instance 1 done
+A: n 5 instance 2 done
+A: n 5 instance 3 done
+A: n 5 instance 4 done
+A: n 5 instance 5 done
+A: n 5 instance 6 done
+A: n 5 instance 7 done
+A: n 5 instance 8 done
+A: n 5 instance 9 done
+A: n 6 instance 0 done
+A: n 6 instance 1 done
+A: n 6 instance 2 done
+A: n 6 instance 3 done
+A: n 6 instance 4 done
+A: n 6 instance 5 done
+A: n 6 instance 6 done
+A: n 6 instance 7 done
+A: n 6 instance 8 done
+A: n 6 instance 9 done
+A: n 7 instance 0 done
+A: n 7 instance 1 done
+A: n 7 instance 2 done
+A: n 7 instance 3 done
+A: n 7 instance 4 done
+A: n 7 instance 5 done
+A: n 7 instance 6 done
+A: n 7 instance 7 done
+A: n 7 instance 8 done
+A: n 7 instance 9 done
+A: n 8 instance 0 done
+A: n 8 instance 1 done
+A: n 8 instance 2 done
+A: n 8 instance 3 done
+A: n 8 instance 4 done
+A: n 8 instance 5 done
+A: n 8 instance 6 done
+A: n 8 instance 7 done
+A: n 8 instance 8 done
+A: n 8 instance 9 done
+A: n 9 instance 0 done
+A: n 9 instance 1 done
+A: n 9 instance 2 done
+wrote results/e12_classical_tts.csv (424 rows)
+python3 -u e12_tts_penalty.py  64.59s user 2.20s system 41% cpu 2:39.51 total

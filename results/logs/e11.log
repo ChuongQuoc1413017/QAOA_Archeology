@@ -1,0 +1,12 @@
+A: compiegne done
+A: merzbach done
+A: boves done
+A: nelson done
+A: zuni done
+A: bornholm done
+wrote results/e11_x_vs_xy_subsets.csv (432 rows)
+B: compiegne done
+B: merzbach done
+B: boves done
+wrote results/e11_multistart.csv (360 rows)
+python3 -u e11_stability.py  11126.38s user 1441.74s system 759% cpu 27:33.72 total

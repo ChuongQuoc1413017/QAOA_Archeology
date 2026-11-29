@@ -1,0 +1,7 @@
+nelson done
+merzbach done
+compiegne done
+boves done
+zuni done
+wrote results/e14_difficulty.csv (5620 rows)
+python3 -u e14_difficulty.py  9.34s user 0.52s system 45% cpu 21.694 total

@@ -208,5 +208,7 @@ def cnot_count(n: int, p: int, mixer: str, objective: str = "path") -> int:
     path_zz = n * (n - 1) ** 2 if objective == "path" else n * (n - 1) * math.comb(n, 2)
     if mixer == "xy":
         return p * (14 * math.comb(n, 2) ** 2 + 2 * path_zz)
+    if mixer == "xy_adj":                       # adjacent-position swaps only: (n-1) position pairs
+        return p * (14 * (n - 1) * math.comb(n, 2) + 2 * path_zz)
     return p * 2 * (n * n * (n - 1) + path_zz)
 

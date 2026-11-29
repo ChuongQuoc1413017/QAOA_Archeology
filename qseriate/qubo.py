@@ -64,3 +64,19 @@ def decode(x, n):
     M = np.asarray(x).reshape(n, n)                     # rows = assemblages, cols = positions
     ok = bool((M.sum(0) == 1).all() and (M.sum(1) == 1).all())
     return (np.argmax(M, axis=0) if ok else None), ok
+
+
+def penalty_bound(D, objective="path", order=None):
+    """Sufficient penalty (Proposition 1).  With every coupling non-negative (seriation_qubo shifts h so
+    that this holds), write H(x) = A P(x) + C(x) + c0 with P = sum of squared row/column violations
+    (an integer, 0 iff x is a permutation, otherwise >= 1) and C(x) = x^T U_0 x >= 0.  For any valid
+    ordering pi, if A > C(pi) then every infeasible x has H(x) >= A + c0 > C(pi) + c0 = H(pi), so every
+    global minimiser of H is a valid ordering and equals the criterion optimum.  `order` defaults to the
+    spectral ordering; any valid ordering gives a valid (if looser) bound."""
+    from .classical import spectral_order
+    D = np.asarray(D, float)
+    n = len(D)
+    U0, _, _ = seriation_qubo(D, A=0.0, objective=objective)
+    o = spectral_order(D) if order is None else np.asarray(order)
+    x = encode(o, n).astype(float)
+    return float(x @ U0 @ x)

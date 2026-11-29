@@ -92,27 +92,48 @@ def _overlap_P(lam, psi, idx):
     return acc
 
 
-def evolve(space: PermSpace, c: np.ndarray, gammas, betas) -> np.ndarray:
-    psi = np.full(space.N, 1 / math.sqrt(space.N), dtype=np.complex128)
+def adjacent_partners(space: PermSpace) -> list:
+    """Swap maps of neighbouring positions only (t, t+1): the 'local' swap mixer.  Adjacent transpositions
+    generate the symmetric group, so this mixer still connects all n! orderings (tests check it)."""
+    return [idx for (t, u), idx in zip(space.pairs, space.partner) if u == t + 1]
+
+
+def _start(space, psi0):
+    if psi0 is None:
+        return np.full(space.N, 1 / math.sqrt(space.N), dtype=np.complex128)
+    return np.array(psi0, dtype=np.complex128)
+
+
+def basis_state(space: PermSpace, order) -> np.ndarray:
+    """|order> as a start vector (what hardware can prepare with X gates only)."""
+    psi = np.zeros(space.N, dtype=np.complex128)
+    psi[int(np.flatnonzero((space.perms == np.asarray(order)).all(1))[0])] = 1.0
+    return psi
+
+
+def evolve(space: PermSpace, c: np.ndarray, gammas, betas, partners=None, psi0=None) -> np.ndarray:
+    parts = space.partner if partners is None else partners
+    psi = _start(space, psi0)
     for g, b in zip(gammas, betas):
         psi *= np.exp(-1j * g * c)
         cb, sb = math.cos(b), math.sin(b)
-        for idx in space.partner:
+        for idx in parts:
             _mix(psi, idx, cb, sb)
     return psi
 
 
-def energy_and_grad(space: PermSpace, c: np.ndarray, params: np.ndarray):
+def energy_and_grad(space: PermSpace, c: np.ndarray, params: np.ndarray, partners=None, psi0=None):
     """<C> and its exact gradient w.r.t. (gammas, betas) by the adjoint method."""
     p = len(params) // 2
     gammas, betas = params[:p], params[p:]
-    psi = evolve(space, c, gammas, betas)
+    parts = space.partner if partners is None else partners
+    psi = evolve(space, c, gammas, betas, parts, psi0)
     E = float(np.real(np.vdot(psi, c * psi)))
     lam = c * psi
     gg, gb = np.zeros(p), np.zeros(p)
     for layer in range(p - 1, -1, -1):
         cb, sb = math.cos(betas[layer]), math.sin(betas[layer])
-        for idx in reversed(space.partner):
+        for idx in reversed(parts):
             gb[layer] += 2 * _overlap_P(lam, psi, idx).imag
             _mix(psi, idx, cb, -sb)
             _mix(lam, idx, cb, -sb)
@@ -123,9 +144,9 @@ def energy_and_grad(space: PermSpace, c: np.ndarray, params: np.ndarray):
     return E, np.concatenate([gg, gb])
 
 
-def energy(space: PermSpace, c: np.ndarray, params) -> float:
+def energy(space: PermSpace, c: np.ndarray, params, partners=None, psi0=None) -> float:
     p = len(params) // 2
-    psi = evolve(space, c, params[:p], params[p:])
+    psi = evolve(space, c, params[:p], params[p:], partners, psi0)
     return float(np.real(np.vdot(psi, c * psi)))
 
 
@@ -140,7 +161,7 @@ def interp(params: np.ndarray) -> np.ndarray:
 
 
 def train_xy(space: PermSpace, cost: np.ndarray, p_max: int = 3, maxiter: int = 200,
-             grid: int = 16, normalise: bool = True):
+             grid: int = 16, normalise: bool = True, partners=None, psi0=None, x0=None):
     """Grid search at p = 1, INTERP to deeper p, L-BFGS-B with exact gradients.
 
     The cost is shifted to min 0 and scaled to max 1 so that the same angle ranges fit every problem.
@@ -150,18 +171,21 @@ def train_xy(space: PermSpace, cost: np.ndarray, p_max: int = 3, maxiter: int = 
     cn = (c - c.min()) / (np.ptp(c) or 1.0) if normalise else c
     gam = np.linspace(0.1, 3 * math.pi, grid)
     bet = np.linspace(0.05, math.pi / 2, grid)
-    best = min(((energy(space, cn, np.array([g, b])), g, b) for g in gam for b in bet))
-    x0 = np.array([best[1], best[2]])
-    evals = grid * grid                                     # expectation-value estimates used so far
+    if x0 is None:
+        best = min(((energy(space, cn, np.array([g, b]), partners, psi0), g, b) for g in gam for b in bet))
+        x0 = np.array([best[1], best[2]])
+        evals = grid * grid                                 # expectation-value estimates used so far
+    else:
+        x0, evals = np.asarray(x0, float), 0                # given p = 1 start (multi-start studies)
     out = []
     for p in range(1, p_max + 1):
         if p > 1:
             x0 = interp(x0)
-        res = minimize(lambda x: energy_and_grad(space, cn, x), x0, jac=True, method="L-BFGS-B",
+        res = minimize(lambda x: energy_and_grad(space, cn, x, partners, psi0), x0, jac=True, method="L-BFGS-B",
                        options=dict(maxiter=maxiter))
         x0 = res.x
         evals += int(res.nfev) * expectations_per_step(p)
-        psi = evolve(space, cn, x0[:p], x0[p:])
+        psi = evolve(space, cn, x0[:p], x0[p:], partners, psi0)
         out.append(dict(p=p, params=x0.copy(), probs=np.abs(psi) ** 2, energy=float(res.fun),
                         nit=int(res.nit), nfev=int(res.nfev), evals=evals))
     return out
@@ -218,7 +242,8 @@ def evaluate(space: PermSpace, cost: np.ndarray, probs: np.ndarray, tol: float =
                 approx_ratio=float(probs @ c / c.min()) if c.min() > 0 else np.nan,
                 expected_gap_pct=float(100 * (probs @ c - c.min()) / c.min()) if c.min() > 0 else np.nan,
                 top_order=space.perms[int(np.argmax(probs))].astype(int),
-                shots_for_99pct=float(np.ceil(np.log(0.01) / np.log1p(-p_opt))) if 0 < p_opt < 1 else 1.0)
+                shots_for_99pct=(float(np.ceil(np.log(0.01) / np.log1p(-p_opt))) if 1e-15 < p_opt < 1
+                                 else (1.0 if p_opt >= 1 else float("inf"))))
 
 
 def sample_orders(space: PermSpace, probs: np.ndarray, shots: int, rng) -> np.ndarray:

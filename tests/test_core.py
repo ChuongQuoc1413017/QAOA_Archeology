@@ -304,3 +304,110 @@ def test_qiskit_xy_circuit_matches_subspace_simulator_from_basis_start():
             _mix(psi, idx, math.cos(b), math.sin(b))
     ref = {tuple(int(v) for v in sp.perms[k]): abs(psi[k]) ** 2 for k in range(sp.N)}
     assert max(abs(dist.get(o, 0) - ref[o]) for o in ref) < 1e-8
+
+
+# ---------------------------------------------------------------- review follow-ups (v0.7)
+from qseriate.qubo import penalty_bound, qubo_energy, seriation_qubo  # noqa: E402
+from qseriate.subspace import adjacent_partners, basis_state  # noqa: E402
+from qseriate.subspace import evolve as sub_evolve  # noqa: E402
+
+
+@pytest.mark.parametrize("n,name", [(3, "path"), (3, "inertia"), (4, "path"), (4, "inertia"), (4, "linear")])
+def test_penalty_bound_makes_every_global_minimiser_a_valid_optimum(n, name):
+    from qseriate.gate import all_bitstrings
+    from qseriate.qubo import decode
+    D = _rand_D(n, 30 + n)
+    A = penalty_bound(D, name) * 1.0001 + 1e-9
+    U, const, _ = seriation_qubo(D, A=A, objective=name)
+    X = all_bitstrings(n * n)
+    E = qubo_energy(X, U, const)
+    best = E.min()
+    assert all(decode(x, n)[1] for x in X[np.isclose(E, best)])
+    opt = min(objective(np.array(p), D, name) for p in itertools.permutations(range(n)))
+    assert np.isclose(best, opt)
+
+
+@pytest.mark.parametrize("n", [3, 4, 5, 6, 7])
+def test_full_and_adjacent_swap_mixers_connect_all_orderings(n):
+    sp = perm_space(n)
+    assert (landscape.swap_distance(sp, np.array([0])) >= 0).all()            # full swap graph
+    adj = adjacent_partners(sp)
+    seen = np.zeros(sp.N, bool); seen[0] = True; frontier = np.array([0])
+    while frontier.size:
+        nb = np.unique(np.concatenate([idx[frontier] for idx in adj])); nb = nb[~seen[nb]]
+        seen[nb] = True; frontier = nb
+    assert seen.all()                                                           # adjacent swap graph
+
+
+def test_basis_start_and_partner_subsets_preserve_norm():
+    sp = perm_space(5)
+    c = sp.costs(_rand_D(5, 40), "inertia")
+    psi = sub_evolve(sp, c, [0.3, 0.8], [0.6, 1.1], adjacent_partners(sp), basis_state(sp, [2, 0, 4, 1, 3]))
+    assert np.isclose(np.vdot(psi, psi).real, 1)
+
+
+def _toy_ops():
+    import pennylane as qml
+    return [qml.Hadamard(0), qml.CNOT([0, 1]), qml.RZ(0.7, 1), qml.CNOT([1, 2]), qml.RX(1.1, 2), qml.CNOT([0, 2])]
+
+
+def test_pauli_trajectories_converge_to_exact_depolarising_channel():
+    import pennylane as qml
+    from qseriate import gate
+    p2, N = 0.06, 3
+    ops = _toy_ops()
+    P_ideal = np.array(qml.execute([qml.tape.QuantumScript(ops, [qml.probs(wires=range(N))])],
+                                   qml.device("default.qubit", wires=N))[0])
+    paulis = [np.eye(2), np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.diag([1, -1])]
+    K2 = [np.sqrt(1 - p2) * np.eye(4)] + [np.sqrt(p2 / 15) * np.kron(paulis[a], paulis[b])
+                                          for a in range(4) for b in range(4) if a or b]
+    p1 = p2 / 10
+
+    def exact(ops):
+        new = []
+        for op in ops:
+            new.append(op)
+            if len(op.wires) == 2:
+                new.append(qml.QubitChannel(K2, wires=op.wires))
+            else:
+                new.append(qml.DepolarizingChannel(p1, wires=op.wires))
+        return new
+    P_exact = np.array(qml.execute([qml.tape.QuantumScript(exact(ops), [qml.probs(wires=range(N))])],
+                                   qml.device("default.mixed", wires=N))[0])
+    T = gate.noisy_trajectories(ops, p2, P_ideal, 6000, np.random.default_rng(0), N)
+    mean, se = T.mean(0), T.std(0, ddof=1) / np.sqrt(len(T))
+    assert np.all(np.abs(mean - P_exact) <= 4 * se + 1e-3)
+    assert np.abs(P_exact - P_ideal).max() > 0.01                   # the test has power: noise matters
+
+
+def test_readout_noise_equals_independent_bit_flip_channel():
+    from qseriate import gate
+    N, q = 3, 0.07
+    P = np.random.default_rng(1).dirichlet(np.ones(2 ** N))
+    M1 = np.array([[1 - q, q], [q, 1 - q]])
+    M = M1
+    for _ in range(N - 1):
+        M = np.kron(M, M1)
+    assert np.allclose(gate.readout_noise(P, q, N), M @ P)
+
+
+def test_numpy_x_mixer_matches_pennylane_circuit():
+    from qseriate import gate, xmixer
+    D = _rand_D(3, 50)
+    prob = xmixer.XProblem(D, "path")
+    U, const, _ = seriation_qubo(D, objective="path")
+    _, probs_fn, scale = gate.make_qaoa(U, const, mixer="x", n=3)
+    g, b = 0.37, 0.81
+    P_pl = np.asarray(probs_fn([[g], [b]]))
+    P_np = np.abs(xmixer.evolve(prob, [g * np.ptp(prob.E) / scale], [b])) ** 2
+    assert np.allclose(P_pl, P_np, atol=1e-10)
+
+
+def test_tts_heuristics_find_small_optima_and_tts_formula():
+    from qseriate import tts
+    D = _rand_D(6, 60)
+    for name in ("path", "inertia"):
+        opt = min(objective(np.array(p), D, name) for p in itertools.permutations(range(6)))
+        for solver in ("sa", "tabu", "pt"):
+            assert tts.success(D, name, solver, 3000, 10, opt, seed=1) >= 0.6   # sanity: heuristics, not exact
+    assert tts.tts99(100, 1.0) == 100 and tts.tts99(100, 0.5) == 700 and tts.tts99(10, 0) == float("inf")

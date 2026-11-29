@@ -45,7 +45,7 @@ def simulated_annealing(U, const, reads=200, sweeps=2000, T0=None, T1=None, seed
     return X, E
 
 
-def sa_seriation(D, A_factor=None, reads=200, sweeps=2000, seed=0, objective="path"):
+def sa_seriation(D, A_factor=None, reads=200, sweeps=2000, seed=0, objective="path", A=None):
     """Solve the seriation QUBO by SA. Returns best valid order (or None) and read statistics.
 
     The penalty is A = A_factor * (largest coupling of one variable's cost row): for the path objective
@@ -55,7 +55,9 @@ def sa_seriation(D, A_factor=None, reads=200, sweeps=2000, seed=0, objective="pa
     U0, _, _ = seriation_qubo(D, A=0.0, objective=objective)
     W0 = np.abs(U0 + U0.T)
     w = W0.max()
-    if objective == "path":                     # penalty scale = largest coupling (tuned in E1 sweep)
+    if A is not None:                           # explicit penalty (E12 sensitivity sweep)
+        A = float(A)
+    elif objective == "path":                   # penalty scale = largest coupling (tuned in E1 sweep)
         A = (0.8 if A_factor is None else A_factor) * w
     else:                                       # dense objectives: mean coupling mass per variable
         A = (0.5 if A_factor is None else A_factor) * W0.sum(1).max() / max(n - 1, 1)
