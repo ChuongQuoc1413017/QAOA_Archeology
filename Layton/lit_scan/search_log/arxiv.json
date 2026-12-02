@@ -1,0 +1,96 @@
+{
+ "AX0": {
+  "q": "(all:\"quantum computing\" OR all:\"quantum annealing\" OR all:\"quantum machine learning\" OR all:QAOA OR all:\"quantum algorithm\") AND (all:archaeology OR all:archaeological OR all:\"cultural heritage\" OR all:archaeometry)",
+  "total": "1",
+  "rows": [
+   [
+    "2025",
+    "Devanagari Digit Recognition using Quantum Machine Learning",
+    "http://arxiv.org/abs/2506.09069v1"
+   ]
+  ]
+ },
+ "AX1": {
+  "q": "all:seriation AND all:quantum",
+  "total": "1",
+  "rows": [
+   [
+    "2022",
+    "Qubit seriation: Improving data-model alignment using spectral ordering",
+    "http://arxiv.org/abs/2211.15978v1"
+   ]
+  ]
+ },
+ "AX2": {
+  "q": "all:quantum AND (all:radiocarbon OR all:\"Bayesian chronology\")",
+  "total": "3",
+  "rows": [
+   [
+    "2015",
+    "Radiocarbon Dioxide detection based on Cavity Ring-Down Spectroscopy and a Quantum Cascade Laser",
+    "http://arxiv.org/abs/1503.07313v1"
+   ],
+   [
+    "2018",
+    "Dating glacier ice of the last millennium by quantum technology",
+    "http://arxiv.org/abs/1811.03955v2"
+   ],
+   [
+    "2012",
+    "Is Radioactive Decay Really Exponential?",
+    "http://arxiv.org/abs/1204.5953v1"
+   ]
+  ]
+ },
+ "AX3": {
+  "q": "(all:\"quantum computer\" OR all:VQE OR all:\"variational quantum eigensolver\") AND (all:pigment OR all:corrosion OR all:patina OR all:\"glass corrosion\")",
+  "total": "9",
+  "rows": [
+   [
+    "2024",
+    "Quantum computing for corrosion-resistant materials and anti-corrosive coatings design",
+    "http://arxiv.org/abs/2406.18759v2"
+   ],
+   [
+    "2024",
+    "Quantum Computing in Corrosion Modeling: Bridging Research and Industry",
+    "http://arxiv.org/abs/2412.07933v2"
+   ],
+   [
+    "2024",
+    "A Quantum Computing Approach to Simulating Corrosion Inhibition",
+    "http://arxiv.org/abs/2412.00951v1"
+   ],
+   [
+    "2019",
+    "Quantum simulation dynamics and circuit synthesis of FMO complex on an NMR quantum computer",
+    "http://arxiv.org/abs/1901.03118v3"
+   ],
+   [
+    "2016",
+    "How can the green sulfur bacteria use quantum computing for light harvesting?",
+    "http://arxiv.org/abs/1605.06149v1"
+   ],
+   [
+    "2025",
+    "Quantum simulations of defects near the (0001) surface of $\u03b1$-Al$_2$O$_3$",
+    "http://arxiv.org/abs/2501.03524v1"
+   ],
+   [
+    "2024",
+    "Topologically trivial gap-filling in superconducting Fe(Se,Te) by one dimensional defects",
+    "http://arxiv.org/abs/2405.03748v1"
+   ],
+   [
+    "2010",
+    "Long-lived quantum coherence in photosynthetic complexes at physiological temperature",
+    "http://arxiv.org/abs/1001.5108v1"
+   ],
+   [
+    "2022",
+    "Fabrication and micro-Raman spectroscopy of arrays of copper phthalocyanine molecular-magnet microdisks",
+    "http://arxiv.org/abs/2201.08235v1"
+   ]
+  ]
+ }
+}

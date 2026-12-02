@@ -1,0 +1,25 @@
+task,model,bal_acc_mean,bal_acc_std,macro_f1_mean,macro_f1_std,acc_mean,acc_std
+glass_site,LDA,0.896,0.07,0.89,0.071,0.891,0.07
+glass_site,Logistic regression,0.886,0.07,0.88,0.071,0.881,0.07
+glass_site,Majority class,0.5,0.0,0.36,0.008,0.562,0.019
+glass_site,Quantum kernel SVM,0.876,0.079,0.867,0.081,0.869,0.078
+glass_site,Quantum kernel SVM (1024 shots),0.868,0.089,0.859,0.09,0.861,0.086
+glass_site,RBF-SVM,0.893,0.076,0.884,0.079,0.886,0.075
+glass_site,Random forest,0.852,0.078,0.846,0.078,0.848,0.076
+glass_site,k-NN,0.847,0.076,0.842,0.075,0.845,0.073
+pottery_region,LDA,0.964,0.049,0.963,0.05,0.958,0.057
+pottery_region,Logistic regression,0.963,0.051,0.961,0.053,0.956,0.061
+pottery_region,Majority class,0.333,0.0,0.209,0.012,0.458,0.038
+pottery_region,Quantum kernel SVM,0.95,0.057,0.948,0.06,0.941,0.068
+pottery_region,Quantum kernel SVM (1024 shots),0.952,0.057,0.95,0.06,0.944,0.068
+pottery_region,RBF-SVM,0.964,0.049,0.963,0.05,0.958,0.057
+pottery_region,Random forest,0.952,0.062,0.95,0.064,0.944,0.07
+pottery_region,k-NN,0.964,0.049,0.963,0.05,0.958,0.057
+trb_form,LDA,0.821,0.081,0.831,0.082,0.877,0.054
+trb_form,Logistic regression,0.87,0.067,0.844,0.066,0.851,0.071
+trb_form,Majority class,0.333,0.0,0.271,0.004,0.687,0.017
+trb_form,Quantum kernel SVM,0.724,0.083,0.697,0.065,0.696,0.076
+trb_form,Quantum kernel SVM (1024 shots),0.673,0.086,0.653,0.068,0.652,0.083
+trb_form,RBF-SVM,0.841,0.086,0.814,0.083,0.819,0.093
+trb_form,Random forest,0.804,0.08,0.811,0.076,0.861,0.055
+trb_form,k-NN,0.667,0.114,0.68,0.104,0.761,0.09
