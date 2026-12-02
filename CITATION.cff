@@ -1,15 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this software or its benchmark results, please cite it as below."
-title: "qseriate: quantum optimisation for archaeological seriation, with a multi-continent benchmark"
+title: "QAOA_Archeology: quantum optimisation for archaeological seriation and a usefulness audit of quantum algorithms for archaeology"
 type: software
-version: 0.5.0
-date-released: 2026-11-29
+version: 0.6.0
+date-released: 2026-12-02
 license: MIT
 authors:
-  # TODO before release: check the name order and add your ORCID (orcid: "https://orcid.org/...").
-  - given-names: "Quoc"
-    family-names: "Chuong"
-    affiliation: "Duy Tan University"
+  # Add your ORCID before a Zenodo release (orcid: "https://orcid.org/...").
+  - given-names: "Quoc Chuong"
+    family-names: "Nguyen"
+    affiliation: "Institute of Fundamental and Applied Sciences, Duy Tan University"
 keywords:
   - seriation
   - archaeology
@@ -19,6 +19,10 @@ keywords:
   - XY mixer
   - quantum optimisation
   - large-neighbourhood search
+  - quantum advantage
+  - quantum machine learning
+  - quantum chemistry
+  - archaeometry
 references:
   - type: article
     authors: [{family-names: "Peeples", given-names: "Matthew A."}, {family-names: "Schachner", given-names: "Gregson"}]

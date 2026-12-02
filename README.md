@@ -1,10 +1,26 @@
-# qseriate — archaeological seriation as quantum optimisation
+# QAOA_Archeology: quantum algorithms for archaeology
+
+This repository has two parts.
+
+| Part | Folder | Question |
+| --- | --- | --- |
+| **1. Seriation benchmark** (`qseriate`) | `qseriate/`, `experiments/`, `results/`, `figures/`, `tests/` | Can quantum optimisation (QUBO annealing, QAOA, hybrid search) order archaeological assemblages in time? Experiments E1–E14 on nine published datasets. |
+| **2. Usefulness audit** (*Layton*) | [`Layton/`](Layton/README.md) | More broadly: for which archaeological problems could quantum algorithms ever beat the best classical methods, and would a better answer change the archaeology? It contains a rapid review, three case studies (seriation, bronze-disease chemistry, classification of finds), a usefulness matrix, notebooks and a manuscript prepared for the *Journal of Archaeological Method and Theory*. |
+
+Part 2 reuses Part 1 as its seriation case study. **Short answer from Part 2:** no near-term quantum approach is
+useful for the archaeological problems studied. Only fault-tolerant quantum simulation of corrosion chemistry is a
+plausible long-term case, and its payoff to archaeology is indirect. See
+[`Layton/README.md`](Layton/README.md).
+
+---
+
+## Part 1 · qseriate: archaeological seriation as quantum optimisation
 
 Code and data pipeline for *Quantum optimisation for archaeological seriation: a general method and a
 multi-continent benchmark*. It takes any assemblage × type table (counts or presence/absence) and
 returns a relative chronology, with classical, annealing, gate-based QAOA and hybrid solvers side by side.
 
-## Reproduce everything
+### Reproduce everything
 
 ```bash
 pip install -r requirements.txt
@@ -33,7 +49,7 @@ Every script writes CSV files to `results/`; the notebook only reads them and dr
 tables. Data are downloaded from CRAN (`archdata` 1.2-1, `folio` 1.5.1) and checked by SHA-256.
 All random seeds are fixed (`experiments/common.py: SEED = 2026`).
 
-## Layout
+### Layout
 
 | Path | Contents |
 | --- | --- |
@@ -45,11 +61,11 @@ All random seeds are fixed (`experiments/common.py: SEED = 2026`).
 | `qseriate/subspace.py` | Exact n!-dimensional simulator of XY-QAOA with adjoint gradients (n ≤ 10) |
 | `qseriate/lns.py` | Hybrid quantum large-neighbourhood search (Q-LNS) and its controls |
 | `qseriate/metrics.py` | Kendall τ_b / Spearman ρ, bootstrap CIs, Friedman + Holm-corrected Wilcoxon |
-| `experiments/` | E1–E5 scripts |
+| `experiments/` | E1–E14 scripts and the figure/notebook builders |
 | `tests/` | Unit and equivalence tests |
 | `qubo_seriation_workflow.ipynb` | The earlier single-file prototype, kept for reference |
 
-## Datasets
+### Datasets
 
 | Key | Dataset | n | Ground truth |
 | --- | --- | --- | --- |
@@ -63,4 +79,21 @@ All random seeds are fixed (`experiments/common.py: SEED = 2026`).
 | mississippi | Central Mississippi Valley, USA (Lipo et al. 2015) | 20 | none |
 | munsingen | Münsingen-Rain, Switzerland (Hodson 1968) | 59 | none |
 
-Licence: MIT for the code, CC BY 4.0 for `results/` and `figures/` (see `LICENSE`); the datasets are not redistributed. Cite via `CITATION.cff`.
+---
+
+## Part 2 · Layton: how useful are quantum algorithms for archaeology?
+
+See [`Layton/README.md`](Layton/README.md) for the folder guide and how to reproduce each case. Extra
+dependencies are listed in `Layton/requirements.txt`.
+
+---
+
+## Licence and citation
+
+MIT for the code, and CC BY 4.0 for `results/`, `figures/` and the `Layton/` results and write-ups (see `LICENSE`).
+The manuscript in `Layton/manuscript/` is excluded: all rights are reserved pending journal publication.
+The datasets are not redistributed: they are downloaded from CRAN at run time. Third-party full texts used in the
+review are not included either.
+
+Cite via `CITATION.cff`. `.zenodo.json` holds the metadata for a Zenodo DOI: connect the GitHub repository to
+Zenodo and make a release, after adding your ORCID.

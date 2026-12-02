@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Quoc Chuong (Duy Tan University)
+Copyright (c) 2026 Quoc Chuong Nguyen (Duy Tan University)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,9 +21,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-Scope: this licence covers the code (qseriate/, experiments/, tests/) and the
-notebooks. The results/ tables and figures/ are released under CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/). The archaeological datasets
+Scope: this licence covers the code (qseriate/, experiments/, tests/, and the
+Python scripts in Layton/) and the notebooks. The result tables and figures
+(results/, figures/, and the results/ folders and figure files in Layton/) and
+the Layton/ write-ups (scope memo, review, case READMEs, usefulness matrix) are
+released under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+The manuscript in Layton/manuscript/ is NOT covered by either licence: all
+rights are reserved by the author pending journal publication. The archaeological datasets
 are NOT redistributed: they are downloaded at run time from CRAN (archdata
 1.2-1, folio 1.5.1) under those packages' own licences; cite the original
 sources listed in README.md and CITATION.cff.
