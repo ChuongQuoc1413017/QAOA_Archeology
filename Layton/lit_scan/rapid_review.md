@@ -213,3 +213,16 @@ Result: no new eligible study. W1 and W4 found D1 again.
 The searches, screening and this draft were produced with an AI assistant (Claude, Anthropic) on 2026-11-29. Every
 record cited above was retrieved from OpenAlex, arXiv, Crossref or Semantic Scholar metadata during this session. No
 reference was added from memory. The author should check each reference against its full text before citing it.
+
+## 9. Update (2026-12-02): citation chasing and search update
+
+Script: `citation_chase.py`. Backward and forward citation chasing from D1–D8 (OpenAlex `referenced_works` and `cites:`)
+and a re-run of the five logged OpenAlex queries (all pages, which also covers the 41 records of S3 left unscreened in
+the first search) gave 232 records not seen before (`search_log/chase_candidates.csv`). Title screening passed 5 to
+abstract screening; 4 were excluded (classical deep learning for heritage images and texts, citing D4) and 1 was included:
+
+| # | Study | Heritage problem | Quantum method | Platform | Classical comparison (as the abstract reports it) |
+|---|---|---|---|---|---|
+| D9 | Goshu & Ridwan (2026). Quantum-enhanced Ge'ez language processing and public engagement: a hybrid QML framework for low-resource heritage language revitalization in Ethiopia. *LingLit Journal*. https://doi.org/10.5281/zenodo.24618562 | Processing and restoring Ge'ez (Ethiopic) heritage texts | Variational quantum circuits and quantum kernels in a hybrid pipeline | Not stated (NISQ constraints mentioned) | SVM and lightweight transformer baselines named; no results reported in the abstract |
+
+Screening was done with the AI assistant, as in the first search.

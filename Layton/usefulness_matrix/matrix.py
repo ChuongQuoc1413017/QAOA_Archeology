@@ -1,6 +1,10 @@
 """Usefulness matrix: archaeological task x quantum approach, rated on criteria C1-C5 of the scope memo.
 
-Ratings: F = favourable to quantum, N = neutral or mixed, U = unfavourable.  Each cell carries a one-line reason and
+Ratings: F = favourable to quantum, N = neutral or mixed, U = unfavourable.
+
+Verdict rule (manuscript section 2.2): a computational verdict from C1-C4 (C1 and C2 are gates, an unfavourable C4
+removes an advantage end to end, C3 sets the horizon) and an archaeological verdict from C5. A pairing is useful only
+if both are positive. steps_to_useful counts the one-level upgrades needed to reach a useful verdict.  Each cell carries a one-line reason and
 the evidence it rests on (case study, rapid-review item, or cited literature).  Writes matrix.csv and
 fig_usefulness_matrix.{png,pdf}.
 """
@@ -86,14 +90,68 @@ ROWS = [
 CRIT = ["C1 Classical difficulty", "C2 Type of speed-up", "C3 Resources", "C4 Input/output", "C5 Archaeological payoff"]
 
 
+# Evidence level behind the deciding ratings of each row: our own case study, published studies, or theory only.
+# It sets the wording of a negative verdict (rule step 3 in the manuscript, section 2.2).
+EVIDENCE_LEVEL = {"R1": "case study", "R2": "case study", "R3": "case study", "R4": "literature", "R5": "theory",
+                  "R6": "case study", "R7": "literature", "R8": "case study", "R9": "literature", "R10": "literature"}
+LEVELS = "UNF"
+USEFUL = ("Useful", "Conditionally useful, long-term", "Long-term only")
+
+
+def computational_verdict(c1, c2, c3, c4):
+    """C1 and C2 are gates; an unfavourable C4 removes an advantage end to end; C3 sets the horizon."""
+    if c1 == "F" and c2 == "F" and c4 != "U":
+        return {"F": "promising, near-term", "N": "promising, long-term", "U": "promising, long-term only"}[c3]
+    return "not supported"
+
+
+def archaeological_verdict(c5):
+    return {"F": "direct payoff", "N": "indirect or uncertain payoff", "U": "no payoff"}[c5]
+
+
+def verdict(c1, c2, c3, c4, c5, evidence):
+    comp = computational_verdict(c1, c2, c3, c4)
+    if comp == "not supported":
+        return {"case study": "Not useful", "literature": "Not useful on current evidence",
+                "theory": "Unlikely to be useful"}[evidence]
+    if c5 == "U":
+        return "Computationally promising, no archaeological payoff"
+    return {"F": "Useful", "N": "Conditionally useful, long-term", "U": "Long-term only"}[c3]
+
+
+def steps_to_useful(ratings, evidence):
+    """Smallest number of one-level upgrades (U to N, N to F) across C1-C5 that gives a verdict in USEFUL."""
+    from itertools import product
+    best = None
+    for cand in product(LEVELS, repeat=5):
+        cost = 0
+        for old, new in zip(ratings, cand):
+            d = LEVELS.index(new) - LEVELS.index(old)
+            if d < 0:
+                cost = None
+                break
+            cost += d
+        if cost is None:
+            continue
+        if verdict(*cand, evidence) in USEFUL and (best is None or cost < best):
+            best = cost
+    return best
+
+
 def frame():
     recs = []
     for r in ROWS:
-        rid, task, approach, horizon, evidence, verdict, *cells = r
-        rec = dict(id=rid, task=task, approach=approach, horizon=horizon, evidence=evidence, verdict=verdict)
+        rid, task, approach, horizon, evidence, _old_verdict, *cells = r
+        rec = dict(id=rid, task=task, approach=approach, horizon=horizon, evidence=evidence,
+                   evidence_level=EVIDENCE_LEVEL[rid])
         for c, (rating, why) in zip(CRIT, cells):
             rec[c.split()[0]] = rating
             rec[c.split()[0] + "_reason"] = why
+        ratings = [rec[k] for k in ("C1", "C2", "C3", "C4", "C5")]
+        rec["computational_verdict"] = computational_verdict(*ratings[:4])
+        rec["archaeological_verdict"] = archaeological_verdict(ratings[4])
+        rec["verdict"] = verdict(*ratings, rec["evidence_level"])
+        rec["steps_to_useful"] = steps_to_useful(ratings, rec["evidence_level"])
         recs.append(rec)
     return pd.DataFrame(recs)
 
@@ -116,7 +174,7 @@ def figure(df):
         ax.text(-0.08, nrow - 1 - i + 0.45, f"{r.task}\n{r.approach} ({r.horizon})", ha="right", va="center",
                 fontsize=7.5)
         ax.text(ncol + 0.1, nrow - 1 - i + 0.45, r.verdict, ha="left", va="center", fontsize=8,
-                fontweight="bold" if r.verdict.startswith("Conditionally") else "normal")
+                fontweight="bold" if r.verdict in USEFUL else "normal")
     for j, c in enumerate(CRIT):
         ax.text(j + 0.48, nrow + 0.15, c.replace(" ", "\n", 1), ha="center", va="bottom", fontsize=8)
     ax.text(ncol + 0.1, nrow + 0.15, "Verdict", ha="left", va="bottom", fontsize=8)
@@ -133,4 +191,5 @@ if __name__ == "__main__":
     df = frame()
     df.to_csv(os.path.join(HERE, "matrix.csv"), index=False)
     figure(df)
-    print(df[["id", "task", "approach", "C1", "C2", "C3", "C4", "C5", "verdict"]].to_string(index=False))
+    print(df[["id", "C1", "C2", "C3", "C4", "C5", "evidence_level", "computational_verdict", "archaeological_verdict",
+              "verdict", "steps_to_useful"]].to_string(index=False))
