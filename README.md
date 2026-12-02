@@ -1,99 +1,78 @@
-# QAOA_Archeology: quantum algorithms for archaeology
+# Layton · How useful are quantum algorithms for archaeology?
 
-This repository has two parts.
+A usefulness audit that widens the original QAOA seriation project (`../qseriate`, experiments E1–E14) into one
+question:
 
-| Part | Folder | Question |
-| --- | --- | --- |
-| **1. Seriation benchmark** (`qseriate`) | `qseriate/`, `experiments/`, `results/`, `figures/`, `tests/` | Can quantum optimisation (QUBO annealing, QAOA, hybrid search) order archaeological assemblages in time? Experiments E1–E14 on nine published datasets. |
-| **2. Usefulness audit** (*Layton*) | [`Layton/`](Layton/README.md) | More broadly: for which archaeological problems could quantum algorithms ever beat the best classical methods, and would a better answer change the archaeology? It contains a rapid review, three case studies (seriation, bronze-disease chemistry, classification of finds), a usefulness matrix, notebooks and a manuscript prepared for the *Journal of Archaeological Method and Theory*. |
+> For which archaeological computational problems could quantum algorithms plausibly beat the best classical
+> methods, under what resource assumptions, and would a better solution change the archaeological interpretation?
 
-Part 2 reuses Part 1 as its seriation case study. **Short answer from Part 2:** no near-term quantum approach is
-useful for the archaeological problems studied. Only fault-tolerant quantum simulation of corrosion chemistry is a
-plausible long-term case, and its payoff to archaeology is indirect. See
-[`Layton/README.md`](Layton/README.md).
+## Answer in brief
 
----
+| Case | Task | Quantum approach | Result |
+|---|---|---|---|
+| 1 | Seriation (relative dating) | QAOA now; Grover search with fault tolerance | Not useful. Classical solvers finish in seconds. The QAOA noise-model run gives no valid orderings at n = 4. Grover never beats dynamic programming; for the inertia objective it wins only at n ≈ 16–19, with runs of days to decades. |
+| 2 | Bronze-disease chemistry (CuCl, [CuCl₄]²⁻) | VQE now; phase estimation (QPE) with fault tolerance | VQE adds nothing. QPE goes beyond exact classical methods with about 1,400–5,100 logical qubits and hours to days per energy, but no advantage over approximate methods (DMRG, selected CI) has been shown: **not useful on current evidence, closest candidate**. |
+| 3 | Classifying finds (pottery, glass, vessel form) | Quantum-kernel SVM | Not useful. Never significantly better than classical models, and 1–7 M shots per fit. |
 
-## Part 1 · qseriate: archaeological seriation as quantum optimisation
+The usefulness matrix rates 10 pairings of task and approach on five criteria: classical difficulty, type of
+speed-up, resources, input/output cost and archaeological payoff. On current evidence none is useful; fault-tolerant chemistry comes closest.
 
-Code and data pipeline for *Quantum optimisation for archaeological seriation: a general method and a
-multi-continent benchmark*. It takes any assemblage × type table (counts or presence/absence) and
-returns a relative chronology, with classical, annealing, gate-based QAOA and hybrid solvers side by side.
-
-### Reproduce everything
-
-```bash
-pip install -r requirements.txt
-python -m pytest -q tests             # 57 tests, ~10 s (includes subspace == PennyLane circuit check)
-cd experiments
-python e1_benchmarks.py               # all methods x 9 datasets, bootstrap, dissimilarity sensitivity
-python e3_qaoa.py                     # XY-QAOA on full datasets (n=5-10), scaling, X vs XY at n=4
-python e4_noise.py                    # gate-level noise at n=4 + error-budget model (needs e3)
-python e5_large.py                    # hybrid Q-LNS on 16-77 assemblages
-python e2_zuni_instances.py           # 200 Zuni sub-problems, significance tests
-python e6_fair_qlns.py                # cost-fair Q-LNS: transferred angles vs classical controls (~4 min)
-python e7_baselines.py                # stronger baselines: classical window heuristics, Grover mixer, SA on orderings (~4 min)
-python e8_landscape.py                # landscape statistics (autocorrelation, local minima, FDC) vs QAOA gain (~10 s)
-python e9_hardware.py                 # XY-QAOA compiled for IBM Fez, sampled on its calibrated noise model (~20 min)
-# python e9_hardware.py --ibm ibm_fez   # same circuits on real IBM hardware (your own saved IBM Quantum account)
-python e10_mixer_design.py            # full vs adjacent swap mixer, uniform vs single-ordering start (~20 min)
-python e11_stability.py               # X vs XY over 18 random subsets; 20 training restarts per dataset (~1.5 h)
-python e12_tts_penalty.py             # classical time-to-solution (SA, tabu, PT) and penalty sweep (~3 min)
-python e13_noise_aware.py             # noise-free vs noise-aware training, density-matrix noise (~1 h)
-python e14_difficulty.py              # thinned counts and dropped types on the real datasets (~1 min)
-python make_figures.py                # Figs 2-6 as PDF + 600-dpi PNG in figures/
-cd .. && jupyter nbconvert --to notebook --execute --inplace quantum_seriation_benchmark.ipynb
-```
-
-Every script writes CSV files to `results/`; the notebook only reads them and draws the figures and
-tables. Data are downloaded from CRAN (`archdata` 1.2-1, `folio` 1.5.1) and checked by SHA-256.
-All random seeds are fixed (`experiments/common.py: SEED = 2026`).
-
-### Layout
+## Folder guide
 
 | Path | Contents |
-| --- | --- |
-| `qseriate/data.py` | Loaders for 9 published datasets with their ground truth and citations |
-| `qseriate/dissim.py` | Brainerd–Robinson, Jaccard, chi-square distances |
-| `qseriate/classical.py` | CA, spectral, optimal leaf ordering, 2-opt/Or-opt, Held–Karp (Numba) |
-| `qseriate/qubo.py`, `anneal.py` | One-hot QUBO, simulated annealing (D-Wave-ready matrix) |
-| `qseriate/gate.py` | PennyLane X- and XY-mixer QAOA, native compilation, Pauli-trajectory noise, CNOT counts |
-| `qseriate/subspace.py` | Exact n!-dimensional simulator of XY-QAOA with adjoint gradients (n ≤ 10) |
-| `qseriate/lns.py` | Hybrid quantum large-neighbourhood search (Q-LNS) and its controls |
-| `qseriate/metrics.py` | Kendall τ_b / Spearman ρ, bootstrap CIs, Friedman + Holm-corrected Wilcoxon |
-| `experiments/` | E1–E14 scripts and the figure/notebook builders |
-| `tests/` | Unit and equivalence tests |
-| `qubo_seriation_workflow.ipynb` | The earlier single-file prototype, kept for reference |
+|---|---|
+| [`scope_memo.md`](scope_memo.md) | Research question, criteria C1–C5, scope, plan |
+| [`lit_scan/`](lit_scan/) | Rapid review: protocol, screening, included studies (`rapid_review.md`); full-text appraisal (`fulltext_appraisal.md`); search logs and script (`search_log/`). Third-party PDFs are not included. |
+| [`case1_resource_estimate/`](case1_resource_estimate/README.md) | Case 1: exact classical seriation solvers and the fault-tolerant Grover cost model. Near-term QAOA results come from `../results/` (E1–E14). |
+| [`case2_chemistry/`](case2_chemistry/README.md) | Case 2: PySCF references, VQE and QPE resource estimates for bronze-disease chemistry |
+| [`case3_qml/`](case3_qml/README.md) | Case 3: quantum-kernel vs classical classifiers with nested, repeated CV |
+| [`usefulness_matrix/`](usefulness_matrix/README.md) | Matrix (`matrix.csv`, figure), verdict rule, decision flowchart, reporting checklist |
+| [`notebooks/`](notebooks/) | Short notebooks, one per case plus a summary |
+| [`notebooks/detailed/`](notebooks/detailed/) | **Start here.** Detailed notebooks explaining the data, steps, the role of quantum computing and the results; `_build/` regenerates them |
+| [`manuscript/`](manuscript/) | Manuscript for the *Journal of Archaeological Method and Theory*: configuration, outline, argument, drafts, citation audit, simulated review, and `overleaf/` (LaTeX for Overleaf). **All rights reserved**; see `../LICENSE`. |
 
-### Datasets
+## Reproduce
 
-| Key | Dataset | n | Ground truth |
-| --- | --- | --- | --- |
-| compiegne | Compiègne, France (Lacroix 1997) | 5 | stratified periods |
-| merzbach | Merzbach, Germany (Crema et al. 2016) | 8 | house-generation phases |
-| boves | Boves, France (Racinet 2002) | 8 | dated periods |
-| nelson | San Cristóbal, USA (Nelson 1916) | 10 | stratigraphy |
-| zuni | Zuni, USA (Peeples & Schachner 2012), ≥ 50 sherds | 57 | mean ceramic date |
-| bornholm | Bornholm, Denmark (Nielsen 1988) | 77 | Ørsnes sub-periods (partly circular) |
-| farah | Tell el-Far'ah South, Levant (McClellan 1979) | 16 | none |
-| mississippi | Central Mississippi Valley, USA (Lipo et al. 2015) | 20 | none |
-| munsingen | Münsingen-Rain, Switzerland (Hodson 1968) | 59 | none |
+```bash
+pip install -r ../requirements.txt -r requirements.txt
 
----
+# Case 1 (also needs ../qseriate)
+cd case1_resource_estimate && python classical_exact.py && python estimate.py && cd ..
 
-## Part 2 · Layton: how useful are quantum algorithms for archaeology?
+# Case 2: PySCF goes into a local virtual environment (see case2_chemistry/README.md)
+cd case2_chemistry
+python3 -m venv --system-site-packages .venv && .venv/bin/pip install --only-binary=:all: pyscf==2.15.0
+.venv/bin/python classical_refs.py && .venv/bin/python vqe.py && .venv/bin/python resource_estimate.py && .venv/bin/python summarize.py
+cd ..
 
-See [`Layton/README.md`](Layton/README.md) for the folder guide and how to reproduce each case. Extra
-dependencies are listed in `Layton/requirements.txt`.
+# Case 3
+cd case3_qml && python benchmark.py && python sensitivity_bandwidth.py && python classical_likeness.py && python make_figure.py && cd ..
 
----
+# Matrix and notebooks
+cd usefulness_matrix && python matrix.py && cd ..
+cd notebooks/detailed && for f in *.ipynb; do jupyter nbconvert --to notebook --execute --inplace "$f"; done
+```
 
-## Licence and citation
+Each case README gives the run times and the details.
 
-MIT for the code, and CC BY 4.0 for `results/`, `figures/` and the `Layton/` results and write-ups (see `LICENSE`).
-The manuscript in `Layton/manuscript/` is excluded: all rights are reserved pending journal publication.
-The datasets are not redistributed: they are downloaded from CRAN at run time. Third-party full texts used in the
-review are not included either.
+## Manuscript (LaTeX)
 
-Cite via `CITATION.cff`. `.zenodo.json` holds the metadata for a Zenodo DOI: connect the GitHub repository to
-Zenodo and make a release, after adding your ORCID.
+`manuscript/overleaf/` holds `main.tex` (Springer Nature `sn-jnl` class), `references.bib`, the figures and a
+`README.txt` with the Overleaf steps. To rebuild it from the Markdown draft, run:
+
+```bash
+cd manuscript && python build_tex_body.py && cd overleaf && python ../assemble_tex.py
+```
+
+Running `build_bib.py` regenerates the bibliography from Crossref.
+
+## Caveats
+
+- The rapid review was done by one reviewer with AI assistance, using OpenAlex and arXiv only. Guingo et al. (2026)
+  was read at metadata level only.
+- The Case 1 gate counts are hand counts, not compiled circuits.
+- The Case 2 VQE is noiseless, and its molecules are models of what are really surfaces and solids.
+- Eight book, chapter and thesis references still need checking against a library catalogue (listed in
+  `manuscript/05a_citation_audit.md`).
+- Parts of the review, code and text were produced with an AI assistant (Claude, Anthropic) and checked by the
+  author. See the disclosures in each file.
