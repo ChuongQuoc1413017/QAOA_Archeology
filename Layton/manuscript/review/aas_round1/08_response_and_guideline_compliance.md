@@ -38,7 +38,7 @@ Date: 2026-12-03. Revised file: `overleaf/main.tex` (backup of the previous vers
 | 4–6 keywords | 6 |
 | Max three heading levels | Two used |
 | Line numbering | `lineno` class option added |
-| References: name–year, Springer basic style, full DOI links | Class option switched to `sn-basic`. **Action needed:** add `sn-basic.bst` from the Overleaf "Springer Nature LaTeX Template" to the Overleaf project (it is not in this folder) |
+| References: name–year, Springer basic style, full DOI links | Kept the APA author-year style (`sn-apa`, `sn-apacite.bst`) by the author's choice: citations are name–year and DOIs are printed, but the reference-list layout is APA, not Springer basic. The publisher restyles references at production. |
 | Figures: Fig1… names, 174 mm, captions without end punctuation, patterns not only colour | Met (line styles and F/N/U letters) |
 | Supplementary files called "Online Resource", named ESM_n, each with title, journal, authors, affiliation, e-mail | ESM_1–7 rebuilt with the AAS journal name and new title |
 | **Geographical coordinates (DMS) of the sites mentioned** | New Online Resource 7 (`site_coordinates/site_coordinates.csv` → `supplement/ESM_7.csv`). **Action needed:** the coordinates are approximate reference points (town or region) entered without a cited coordinate source; every row is flagged VERIFY. Check them against the sources or a gazetteer, or ask the handling editor to approve opting out for the regional datasets. |
