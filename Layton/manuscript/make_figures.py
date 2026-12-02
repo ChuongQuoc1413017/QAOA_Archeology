@@ -239,7 +239,7 @@ def fig2():
     ax.legend(hs, ["F  favourable", "N  neutral / mixed", "U  unfavourable"], loc="upper center",
               bbox_to_anchor=(0.5, 0.02), ncol=3, frameon=False, handlelength=1.2)
     ax.text(0.5, -0.11, "C1 classical difficulty · C2 type of speed-up · C3 resources · C4 input/output cost · "
-            "C5 interpretive significance", transform=ax.transAxes, ha="center", va="top", fontsize=8, color=INK2)
+            "C5 archaeological payoff", transform=ax.transAxes, ha="center", va="top", fontsize=8, color=INK2)
     fig.savefig(OUT / "Fig2.pdf"); _preview(fig, "fig2_matrix")
     plt.close(fig)
 

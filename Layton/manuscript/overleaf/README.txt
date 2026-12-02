@@ -9,7 +9,7 @@ are included, so no Overleaf template is needed.
      main.tex
      references.bib
      sn-jnl.cls        (Springer Nature LaTeX template, v12)
-     sn-apacite.bst    (APA author-year reference style)
+     sn-apacite.bst    (APA author-year style; JAMT asks for APA 7 references)
      figures/Fig1.pdf
      figures/Fig2.pdf
      figures/Fig3.pdf
@@ -17,9 +17,8 @@ are included, so no Overleaf template is needed.
 2. In Menu, set "Main document" to main.tex and the compiler to pdfLaTeX
    (TeX Live 2023 or later). Click Recompile. Overleaf runs BibTeX automatically.
 
-3. The class options are sn-apa (APA author-year references via sn-apacite.bst) and
-   lineno (line numbers, as Archaeological and Anthropological Sciences asks).
-   Figures are drawn at the 174 mm Springer width with 8 pt lettering and named Fig1-Fig3.
+3. The class option is sn-apa (APA 7 references via apacite, as JAMT asks).
+   Figures are drawn at the 174 mm JAMT width with 8 pt lettering and named Fig1-Fig3.
    Enter your ORCID (0000-0002-3260-9967) in the submission system as well.
 
 NOTES
