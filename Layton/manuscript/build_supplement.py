@@ -78,9 +78,12 @@ def esm1():
                  ("appraisal_table.md", "4. Appraisal of all included studies on six criteria")):
         md.reset()
         parts.append(f"<h1>{h}</h1>" + md.convert(open(lit / f).read()))
-    parts.append("<h1>5. Check on title screening: random 20 % sample of title-excluded records (seed 20261202)</h1>" +
-                 csv_table(lit / "rescreen_sample.csv", ["id", "year", "title", "include_at_title (Y/N)", "note"],
-                           {"include_at_title (Y/N)": "to abstract"}))
+    parts.append("<h1>5. Check on title screening: random 20 % sample of title-excluded records (seed 20261202)</h1>"
+                 "<p>The author re-screened every record by hand (column 'author'); a separate AI-assisted pass is "
+                 "shown for comparison (column 'AI'), with its notes. Y = would go on to abstract screening.</p>" +
+                 csv_table(lit / "rescreen_sample.csv",
+                           ["id", "year", "title", "author_decision (Y/N)", "ai_second_pass (Y/N)", "ai_note"],
+                           {"author_decision (Y/N)": "author", "ai_second_pass (Y/N)": "AI", "ai_note": "AI note"}))
     parts.append("<h1>6. Citation chasing and search update (2 December 2026): records screened</h1>"
                  "<p>All 232 new records with the title-screening decision. Records found by backward (references) or "
                  "forward (citing works) chasing from the included studies D1-D9, or by the re-run searches.</p>" +
