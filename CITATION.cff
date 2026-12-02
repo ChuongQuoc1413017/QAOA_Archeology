@@ -6,9 +6,9 @@ version: 0.6.0
 date-released: 2026-12-02
 license: MIT
 authors:
-  # Add your ORCID before a Zenodo release (orcid: "https://orcid.org/...").
   - given-names: "Quoc Chuong"
     family-names: "Nguyen"
+    orcid: "https://orcid.org/0000-0002-3260-9967"
     affiliation: "Institute of Fundamental and Applied Sciences, Duy Tan University"
 keywords:
   - seriation
