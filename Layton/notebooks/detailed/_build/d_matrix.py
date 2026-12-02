@@ -110,11 +110,24 @@ known, no amount of hardware helps. The rule:
    * published empirical studies only: **not useful on current evidence**;
    * theory only: **unlikely to be useful**.
 
+**C1 and C2 are judged against the best classical method in use, approximate methods included**, not only against
+exact ones. C4 and C5 do not change the verdict; they show what an advantage would be worth.
+
+Two details of the wording:
+* **R9** (QPE for copper-chloride molecules) is a case-study row, but its gate ratings (C1 = C2 = N) do not come from
+  the case study: they rest on the published comparison with approximate methods (Lee et al. 2023), which we did
+  not run. Its verdict is therefore worded **not useful on current evidence**.
+* **R9 and R10** are marked **(closest)**: they are the only pairings with a better-than-quadratic advantage over
+  *exact* classical methods, and they would become conditionally useful, long term, if approximate classical
+  methods were shown to fail for them. No other row is in that position.
+
 The cell applies this rule to the ratings and checks it against the verdicts recorded in `matrix.csv`.
 ''')
 code(nb, r'''
 def evidence_kind(ev):
-    if "Case" in ev: return "own case study"
+    # a case-study row whose gate ratings rest on a published comparison (R9: Lee et al. 2023) counts as published
+    if "Case" in ev and "et al." not in ev: return "own case study"
+    if "Case" in ev: return "case study + published comparison"
     if "Literature only" in ev: return "theory only"
     return "published studies"
 
@@ -122,7 +135,10 @@ def verdict_rule(r):
     if r.C1 == "F" and r.C2 == "F":
         return {"N": "Conditionally useful, long-term", "U": "Long-term only"}.get(r.C3, "Useful")
     return {"own case study": "Not useful", "published studies": "Not useful on current evidence",
+            "case study + published comparison": "Not useful on current evidence",
             "theory only": "Unlikely to be useful"}[evidence_kind(r.evidence)]
+
+CLOSEST = {"R9", "R10"}
 
 chk = mat[["id", "task", "approach"] + CRIT + ["evidence", "verdict"]].copy()
 chk["evidence kind"] = chk.evidence.map(evidence_kind)
@@ -130,6 +146,28 @@ chk["verdict from rule"] = chk.apply(verdict_rule, axis=1)
 chk["agrees"] = chk["verdict from rule"] == chk.verdict
 display(chk.drop(columns="evidence").style.map(lambda v: COL.get(v, ""), subset=CRIT).hide(axis="index"))
 print("Rule reproduces all recorded verdicts:", bool(chk.agrees.all()))
+print("Pairings that pass the C1/C2 gates:", int(((mat.C1 == "F") & (mat.C2 == "F")).sum()))
+mat["verdict_shown"] = [v + (" (closest)" if i in CLOSEST else "") for i, v in zip(mat.id, mat.verdict)]
+''')
+
+md(nb, r'''
+### Robustness of the verdicts
+
+The ratings are our own judgements, so the cell below counts how many one-level changes (U → N or N → F) in C1 and
+C2 it would take to move each pairing through the gates, i.e. to change its verdict. C3–C5 cannot change a verdict
+on their own.
+''')
+code(nb, r'''
+STEP = {"F": 0, "N": 1, "U": 2}
+rob = mat[["id", "task", "approach", "C1", "C2", "verdict_shown"]].copy()
+rob["changes needed"] = rob.C1.map(STEP) + rob.C2.map(STEP)
+display(rob.sort_values(["changes needed", "id"]).style.map(lambda v: COL.get(v, ""), subset=["C1", "C2"]).hide(axis="index"))
+print(rob.groupby("changes needed").id.apply(list).to_string())
+''')
+md(nb, r'''
+No verdict changes with a single changed rating. Inertia seriation with Grover search (R3) and the two chemistry
+pairings (R9, R10) would need two changes each (C1 and C2 raised to F); for R3 that would also leave C3 = U, so it
+would at most become "long-term only". Bayesian chronology (R5) would need three, and the other rows four.
 ''')
 
 # --------------------------------------------------------------- 4
@@ -164,11 +202,11 @@ CONTEXT = {
         "A quantum kernel replaces the similarity measure inside an SVM: each object becomes a 4–8 qubit state, and similarity is the state overlap."),
  "R7": ("Classifying **images** of artefacts (museum objects, decorations) (rapid review D1, D4).",
         "A small quantum layer (8–10 qubits) inserted into a classical neural network."),
- "R8": ("The **chemistry of corrosion and pigments**: energies of copper chlorides behind bronze disease (Case 2), small models.",
+ "R8": ("The **chemistry of copper-chloride corrosion**: energies of the copper chlorides behind bronze disease (Case 2), small models.",
         "VQE finds the ground-state energy of a small active space (8–12 qubits) with a parameterised circuit and a classical optimiser."),
  "R9": ("The same chemistry, with active spaces too large for exact classical methods (> about 24 orbitals).",
         "Quantum phase estimation on an error-corrected machine reads out the exact energy, with cost polynomial in the number of orbitals."),
- "R10": ("Real corrosion layers and pigment crystals: **surfaces and solids**, the setting in which conservation chemistry actually happens.",
+ "R10": ("Real copper-chloride corrosion layers: **surfaces and solids**, the setting in which conservation chemistry actually happens.",
          "Quantum phase estimation for periodic systems (first quantisation), as estimated by Nguyen et al. (2026, rapid review A1)."),
 }
 for _, r in mat.iterrows():
@@ -178,7 +216,7 @@ for _, r in mat.iterrows():
              f"**Task.** {task}  ",
              f"**Role of quantum.** {role}  ",
              f"**Evidence.** {r.evidence}  ",
-             f"**Ratings.** {badge} → **{r.verdict}**", ""]
+             f"**Ratings.** {badge} → **{r.verdict_shown}**", ""]
     lines += [f"- **{c}** ({r[c]}): {r[c + '_reason']}" for c in CRIT]
     display(Markdown("\n".join(lines)))
 ''')
@@ -214,7 +252,7 @@ rows = [
   ("R9", "Case 2 · chemistry", "fault-tolerant QPE",
    f"beyond exact CI: {beyond.logical_qubits.min()}–{beyond.logical_qubits.max()} logical qubits, "
    f"{beyond.toffoli.min():.1e}–{beyond.toffoli.max():.1e} Toffolis, {beyond.qpe_days_tau10us.min()*24:.0f} h – {beyond.qpe_days_tau10us.max():.1f} d at 10 µs",
-   "Conditionally useful, long-term"),
+   "Not useful on current evidence (closest)"),
   ("R6", "Case 3 · classification", "quantum kernels",
    "balanced accuracy, quantum vs best classical: " + ", ".join(f"{t.split('_')[0]} {qk[t]:.2f} vs {best_classical[t]:.2f}" for t in qk.index)
    + f"; {cost3.total_shots.min():.0e}–{cost3.total_shots.max():.0e} shots per fit", "Not useful"),
@@ -250,15 +288,18 @@ for lab, col in (("F", "#2a7f62"), ("N", "#e3b448"), ("U", "#c0392b")):
 ax.invert_yaxis(); ax.set_xlabel("number of pairings"); ax.legend(frameon=False, ncol=3, loc="lower right"); plt.show()
 ''')
 md(nb, r'''
-1. **Only fault-tolerant quantum chemistry survives the gates** (R9, R10). Every other pairing is not useful, or
-   unlikely to be.
+1. **No pairing passes the gates.** Every row is not useful, not useful on current evidence, or unlikely to be
+   useful. The two that **come closest** are fault-tolerant quantum chemistry of copper-chloride corrosion (R9
+   molecules, R10 surfaces and solids), rated N on C1 and C2 because approximate classical methods have not been
+   shown to fail for them.
 2. **Every near-term approach (QAOA, VQE, quantum kernels, hybrid networks) is U on C1, C2 and C3 at once.** In
    every case a classical method gives the same or a better answer in milliseconds.
 3. **C2, the type of speed-up, is the decisive column.**
    * Heuristic or quadratic speed-ups (optimisation, classification, Monte Carlo) are too small to beat the slow
      gates of error-corrected machines at archaeological sizes.
-   * Only the simulation of correlated electrons has a super-quadratic separation, and it is the only F in C2
-     outside R10.
+   * Only the simulation of correlated electrons has a better-than-quadratic separation, and only from *exact*
+     classical methods; whether it survives against the best approximate methods is not settled (Lee et al. 2023).
+     There is therefore no F in column C2.
 4. **C5, the archaeological payoff, is never F.**
    * For seriation, the objective matters more than the optimiser.
    * For classification, the groupings are the same.
@@ -268,11 +309,12 @@ md(nb, r'''
 
 ## 8 · The answer to the research question
 
-* **Which problems?** Only the electronic-structure chemistry behind conservation (corrosion, pigments, inhibitors),
-  and only for active spaces beyond exact classical methods.
-* **Under what resource assumptions?** A fault-tolerant machine with about 1,400–5,100 logical qubits (millions of
-  physical qubits) for molecules, and up to about 39,000 logical qubits for surfaces, running for hours to days per
-  energy.
+* **Which problems?** On current evidence, none of the ten pairings. The closest is the electronic-structure
+  chemistry of copper-chloride corrosion, for active spaces beyond exact classical methods, and it would need a
+  demonstration that DMRG, selected CI and similar approximate methods fail for these systems.
+* **Under what resource assumptions?** Even then, a fault-tolerant machine with about 1,400–5,100 logical qubits
+  (millions of physical qubits) for molecules, and up to about 39,000 logical qubits for surfaces, running for hours
+  to days per energy.
 * **Would a better solution change the interpretation?** Not directly. It would sharpen the chemistry that
   conservation science rests on. For the core inferential tasks of archaeology (dating, provenance, typology),
   there is no case for quantum computing: these problems are not hard in the way quantum computers help with.
@@ -326,6 +368,10 @@ These controls were repeatedly missing in the studies we appraised. A convincing
 ## 11 · Limits of the audit
 * **Small datasets.** Three case studies on small datasets and gas-phase molecules. Rows R4, R5, R7 and R10 rest on
   the literature only.
+* **Seriation references.** The Zuni (mean ceramic dates computed from the same counts) and Bornholm (typological
+  sub-periods) reference orders are not independent of the data.
+* **Approximate chemistry not run.** No approximate classical method beyond CCSD(T) (e.g. DMRG, selected CI) was run
+  in Case 2; this is exactly what keeps R9 and R10 from passing the gates.
 * **Hand-counted gates.** Case 1's gate counts are hand-counted (an error of 2–10× moves the crossover by 1–2
   assemblages). Case 2 relies on PennyLane's estimator and assumes a good initial state. Neither includes
   magic-state factories, which favours quantum.

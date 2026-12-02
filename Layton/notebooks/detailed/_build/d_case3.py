@@ -384,14 +384,49 @@ display(e.assign(p=e.p.map(lambda v: f"{v:.2g}")).round(3)
         .style.set_caption("Extended bandwidth grid (s down to 0.01): quantum kernel minus RBF-SVM"))
 ''')
 md(nb, r'''
+These are uncorrected tests. The next subsection gives the pre-specified analysis reported in the paper.
+
+### 7.2b Confidence intervals, Holm correction and the smallest difference of interest
+
+The analysis reported in the paper (`../../case3_qml/equivalence.py` → `results/equivalence.csv`):
+* **Primary comparison, one per task:** quantum-kernel SVM minus RBF-SVM (the classical model of the same family),
+  with a 95 % confidence interval from the corrected resampled t-test (Nadeau & Bengio 2003). The three primary
+  p-values are **Holm-corrected**.
+* **Secondary comparisons** (quantum kernel minus the best classical model of each task) and the **sensitivity**
+  rows (extended bandwidth grid) are reported without correction.
+* **Smallest difference of interest: 0.05 balanced accuracy** (about one find in twenty). If the upper end of the
+  interval lies below +0.05, a quantum gain of that size or more is excluded.
+''')
+code(nb, r'''
+eq = pd.read_csv(os.path.join(RES, "equivalence.csv"))
+eqv = eq.assign(**{"95% CI": [f"{lo:+.3f} to {hi:+.3f}" for lo, hi in zip(eq.ci_low, eq.ci_high)],
+                   "p": eq.p.map(lambda v: f"{v:.2g}"),
+                   "p (Holm)": eq.p_holm.map(lambda v: "" if pd.isna(v) else f"{v:.2g}"),
+                   "gain ≥ 0.05 excluded": eq.excludes_gain_ge_delta.map({True: "yes", False: "no"})})
+display(eqv[["task", "role", "quantum", "classical", "mean_diff", "95% CI", "p", "p (Holm)", "gain ≥ 0.05 excluded"]]
+        .round(3).style.hide(axis="index").set_caption("Quantum kernel minus classical, balanced accuracy (50 test folds)"))
+prim = eq[eq.role == "primary"].set_index("task")
+print("Primary comparisons significant after Holm correction:", int((prim.p_holm < 0.05).sum()), "of", len(prim))
+print("Tasks on which a quantum gain >= 0.05 is excluded (primary):", list(prim.index[prim.excludes_gain_ge_delta]))
+''')
+md(nb, r'''
 **Reading the tables.**
 1. The quantum kernel is far better than guessing on every task, so it does learn.
-2. Against RBF-SVM it is **never significantly better**.
-3. With the pre-specified grid it is **significantly worse on TRB vessel form** (0.72 vs 0.84). But it picked the
-   smallest bandwidth on offer in almost every fold, which shows the grid was too narrow.
-4. With the grid extended downwards, TRB rises to **0.86** and the gap disappears (p = 0.75). The earlier deficit
-   was a **tuning artefact**. The honest summary is "matches the classical models, never beats them".
-5. Realistic finite shots (1,024 per kernel entry) lower TRB a little further (0.72 → 0.67).
+2. **Primary comparison.** Against the RBF-SVM the quantum kernel differs by −0.014 (95 % CI −0.059 to 0.032) on
+   pottery, −0.016 (−0.084 to 0.051) on glass and −0.117 (−0.232 to −0.001) on TRB form. After Holm correction none
+   of the three differences is significant (p = 1.00, 1.00 and 0.14). The upper bounds **exclude a quantum gain of
+   0.05 or more on pottery and TRB form**; on glass the bound reaches 0.05.
+3. **Secondary.** The quantum kernel is worse than logistic regression on TRB form (−0.145, −0.252 to −0.039;
+   uncorrected p = 0.008).
+4. **Bandwidth.** With the pre-specified grid the quantum kernel picked the smallest bandwidth on offer in 146 of
+   150 folds, on the edge of its search space. With the grid extended downwards its TRB score rises to **0.86**,
+   close to the RBF-SVM (+0.016, −0.084 to 0.115), and the other tasks barely move. But the extended grid gives the
+   quantum model **more tuning than any classical model received**, and with it a TRB gain of up to about 0.11 can
+   no longer be excluded.
+5. Realistic finite shots (1,024 per kernel entry) lower TRB further (0.72 → 0.67).
+
+The accuracy evidence therefore shows that the quantum kernel is **not better by a margin that matters on two tasks
+and is inconclusive on the third**. The verdict rests on cost and type of speed-up, not on accuracy alone.
 
 ### 7.3 Is the quantum kernel just a Gaussian kernel in disguise?
 
@@ -443,16 +478,20 @@ md(nb, r'''
 | **C2** type of speed-up | U | 4–8 qubits are simulable exactly; no advantage expected for fidelity kernels on classical data |
 | **C3** resources | U | 1–7 million shots per fit; kernel values concentrate |
 | **C4** input / output | U | circuits grow with the square of the sample count; every sample must be encoded into a circuit |
-| **C5** archaeological payoff | U | never significantly better; same groupings |
+| **C5** archaeological payoff | U | never significantly better than classical (gains above 0.05 excluded on 2 of 3 tasks); same groupings |
 
-**Conclusion.** Quantum-kernel classification of archaeological measurements is **not useful**. It can match
-classical models when carefully tuned, never beats them, and costs millions of circuit runs against milliseconds.
+**Conclusion.** Quantum-kernel classification of archaeological measurements is **not useful**. It is never
+significantly better than the classical models (a gain of 0.05 or more is excluded on two of three tasks; the third
+is inconclusive once the quantum model gets extra tuning), and it costs millions of circuit runs against
+milliseconds. The verdict rests on cost and type of speed-up, not on accuracy alone.
 
 **Limits of this case.**
 * The datasets are small teaching datasets.
 * One feature map and one model family were tested.
 * The shot noise is idealised (no gate noise).
 * The extended-grid optimum sits at the edge of the grid for two tasks.
+* With three small datasets, gains of up to 0.05–0.11 balanced accuracy cannot be excluded on two of the tasks
+  (glass, primary; TRB form, extended grid).
 
 ### Glossary
 * **Provenance**: the source (clay, kiln, furnace) of a material.

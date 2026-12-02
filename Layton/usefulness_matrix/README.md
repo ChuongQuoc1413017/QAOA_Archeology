@@ -14,8 +14,9 @@ archaeological task with a quantum approach. Each pairing is rated on the five c
 
 ## Headline
 
-1. **Of the ten pairings, one is conditionally useful and one is useful only in the long term. Both are
-   fault-tolerant quantum chemistry. Everything else is not useful, or unlikely to be.**
+1. **On current evidence none of the ten pairings is useful.** The two that come closest are fault-tolerant
+   quantum chemistry: they beat exact classical methods, but no advantage over approximate methods (DMRG, selected CI)
+   has been shown, so C1 and C2 are rated N (revised after review, 2026-12-02).
 2. **Every near-term (NISQ) pairing is unfavourable on difficulty, speed-up and resources at once (C1–C3):**
    QAOA for seriation, VQE for chemistry, and quantum ML for classification. In each case a classical method gives
    the same or a better answer in milliseconds.
@@ -41,12 +42,12 @@ archaeological task with a quantum approach. Each pairing is rated on the five c
 | R2 | Seriation, path and linear · Grover (fault-tolerant) | **U** As R1 | **U** √(n!) grows faster than classical DP's 2ⁿ from n = 9 | **U** Never faster at any n | **F** Small input, one ordering out | **U** As R1 | Not useful | Case 1 estimate |
 | R3 | Seriation, inertia (2-SUM) · Grover (fault-tolerant) | **N** Exact enumeration infeasible beyond n ≈ 17; heuristics < 1 s | **N** Quadratic over enumeration | **U** Wins only at n ≈ 16–19, with days to decades of runtime | **F** As R2 | **U** Exact optimum no more accurate than correspondence analysis | Not useful | Case 1 estimate |
 | R4 | Other ordering and routing tasks · QAOA / hybrid (near-term) | **U** MILP solves small instances exactly and beat every heuristic | **U** Heuristic; authors disclaim an advantage | **U** Simulator, ≤ 20-qubit blocks, synthetic data | **N** Not assessed | **N** Logistics, not inference | Not useful on current evidence | Rapid review D5, D6 |
-| R5 | Bayesian chronology · quantum Monte Carlo (fault-tolerant) | **U** Run routinely in desktop software | **N** At most quadratic (Montanaro, 2015) | **U** Quadratic speed-ups need very long runs to pay off | **N** Model and calibration curve must be built into the circuit | **N** Sampling precision rarely the limiting factor | Unlikely to be useful | Literature only |
+| R5 | Bayesian chronology · quantum Monte Carlo (fault-tolerant) | **U** Run routinely in desktop software | **N** At most quadratic (Montanaro, 2015) | **U** Quadratic speed-ups need very long runs to pay off | **N** Model and calibration curve must be built into the circuit | **U** Sampling precision rarely the limiting factor; more samples would not change the chronology | Unlikely to be useful | Literature only |
 | R6 | Classifying composition or shape data · quantum kernels (near-term) | **U** LDA and logistic regression reach 0.82–0.96 in < 1 ms | **U** 4–8 qubits are classically simulable | **U** 1–7 M shots per fit; kernel values concentrate | **U** Circuit count grows with the square of the sample count | **U** Same groupings; never significantly better | Not useful | Case 3; D2, D3 |
 | R7 | Image classification · hybrid quantum neural networks (near-term) | **U** Mature classical pipelines | **U** Small quantum layer inside a large classical network | **U** Simulated; +0.7–1.0 % F1 with no variance | **U** Amplitude encoding of images | **N** Not assessed | Not useful on current evidence | D1, D4 |
-| R8 | Corrosion or pigment chemistry, small active spaces · VQE (near-term) | **U** Exact CASCI < 0.2 s | **U** Can at best reach the exact active-space energy | **U** 5–36 M shots per energy; 268–1,422 two-qubit gates | **N** Classical Hamiltonian in; many shots out | **N** Misses most of the correlation energy | Not useful | Case 2 |
-| R9 | Corrosion or pigment chemistry, large active spaces · QPE (fault-tolerant) | **F** Exact CI infeasible beyond ~24 orbitals (approximate methods still compete) | **F** Polynomial vs combinatorial for exact methods | **N** 1.4k–5.1k logical qubits, 10⁹–10¹⁰ Toffolis, hours to days | **F** Small input, one energy out | **N** Indirect | **Conditionally useful, long-term** | Case 2; Lee et al. (2023) |
-| R10 | Surfaces and solids · QPE, first quantization (fault-tolerant) | **F** Periodic correlated systems are hard | **F** As R9 | **U** 2,292–38,598 logical qubits, 10¹³–10¹⁶ T gates | **F** Small input | **N** Indirect | Long-term only | A1 (Nguyen et al., 2026) |
+| R8 | Copper-chloride corrosion molecules, small active spaces · VQE (near-term) | **U** Exact CASCI < 0.2 s | **U** Can at best reach the exact active-space energy | **U** 5–36 M shots per energy; 268–1,422 two-qubit gates | **N** Classical Hamiltonian in; many shots out | **N** Misses most of the correlation energy | Not useful | Case 2 |
+| R9 | Copper-chloride corrosion molecules, large active spaces · QPE (fault-tolerant) | **N** Exact CI infeasible beyond ~24 orbitals, but approximate methods not shown to fail | **N** Polynomial vs combinatorial only against exact methods | **N** 1.4k–5.1k logical qubits, 10⁹–10¹⁰ Toffolis, hours to days | **F** Small input, one energy out | **N** Indirect | **Not useful on current evidence (closest)** | Case 2; Lee et al. (2023) |
+| R10 | Corrosion surfaces and solids · QPE, first quantization (fault-tolerant) | **N** Periodic correlated systems are hard, but approximate methods not shown to fail | **N** As R9 | **U** 2,292–38,598 logical qubits, 10¹³–10¹⁶ T gates | **F** Small input | **N** Indirect | **Not useful on current evidence (closest)** | A1 (Nguyen et al., 2026) |
 
 Ratings R4, R5 and R7 rest on the literature only (no case study here), so they are less certain than the others.
 

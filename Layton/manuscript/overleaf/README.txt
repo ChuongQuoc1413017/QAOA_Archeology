@@ -1,30 +1,31 @@
 HOW TO COMPILE ON OVERLEAF
 ==========================
 
-1. In Overleaf choose New Project > Templates and open the official
-   "Springer Nature LaTeX Template". Copy it to your account.
-   It provides sn-jnl.cls and the bibliography styles (bst/ folder).
+This folder is self-contained: the Springer Nature class and bibliography style
+are included, so no Overleaf template is needed.
 
-2. In that project, upload everything from this folder:
+1. In Overleaf choose New Project > Upload Project and upload a zip of this
+   folder (or upload the files one by one, keeping the figures/ subfolder):
      main.tex
      references.bib
-     figures/  (fig1a_seriation.pdf, fig1b_chemistry.pdf, fig1c_classification.pdf, fig2_matrix.pdf)
-   You can delete the template's example file (sn-article.tex) and its sample bibliography.
+     sn-jnl.cls        (Springer Nature LaTeX template, v12)
+     sn-basic.bst      (Springer basic author-year style used by JAMT)
+     figures/fig1_evidence.pdf
+     figures/fig2_matrix.pdf
+     figures/fig3_flowchart.pdf
 
-3. In Menu, set "Main document" to main.tex and the compiler to pdfLaTeX. Then click Recompile.
-   Overleaf runs BibTeX automatically.
+2. In Menu, set "Main document" to main.tex and the compiler to pdfLaTeX
+   (TeX Live 2023 or later). Click Recompile. Overleaf runs BibTeX automatically.
 
-4. Placeholders to fill in before submission:
-     \email{[ADD EMAIL]}                     -> your institutional email
-     zenodo.[TO BE ADDED]                    -> DOI of your Zenodo deposit
+3. Placeholder to fill in before submission:
+     \email{[ADD EMAIL]}   -> your institutional email
 
 NOTES
-- The class option "sn-basic" gives the Springer basic author-year style used by
-  the Journal of Archaeological Method and Theory. If your template version puts the bst files in
-  a subfolder and BibTeX reports "sn-basic.bst not found", copy bst/sn-basic.bst
-  to the project root.
-- Figure 3 (the decision flowchart) is drawn in TikZ inside main.tex. No image file is needed.
-- Figure 1 is three stacked panels and is placed on its own page ([p]).
+- Code and data are on GitHub: https://github.com/ChuongQuoc1413017/QAOA_Archeology
+  (folder Layton). Make sure the repository is public before submission.
+- Figures 1-3 are drawn by ../make_figures.py (Figures 1-2 from the result
+  tables). No TikZ is used, so no extra LaTeX packages are needed.
+- Figure 1 (three cases) fills one page and is placed on its own page ([p]).
 - 8 references (books, chapters and theses) could not be checked against Crossref.
   Check them against a library catalogue: baxter1994, carlson2017, hodson1968,
   jackson1992, kendall1971, madsent1988, obrien1999, scott2002.

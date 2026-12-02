@@ -1,7 +1,12 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import nbformat as nbf
-from build_nb_common import new, md, code, SETUP
+from d_common import new, md, code, SETUP as _SETUP
+
+# this notebook lives one level up, in Layton/notebooks (the detailed ones live in Layton/notebooks/detailed)
+SETUP = _SETUP.replace('LAYTON = os.path.abspath(os.path.join("..", ".."))      # this notebook lives in Layton/notebooks/detailed',
+                       'LAYTON = os.path.abspath("..")                  # this notebook lives in Layton/notebooks')
+assert 'abspath("..")' in SETUP
 
 nb = new()
 md(nb, r'''
@@ -37,6 +42,8 @@ md(nb, r'''
 ''')
 code(nb, r'''
 COL = {"F": "background-color:#2a7f62;color:white", "N": "background-color:#e3b448", "U": "background-color:#c0392b;color:white"}
+# R9 and R10 are the two pairings that come closest (marked "closest" in the paper's matrix figure)
+mat["verdict"] = [v + (" (closest)" if i in ("R9", "R10") else "") for i, v in zip(mat.id, mat.verdict)]
 view = mat[["id", "task", "approach", "horizon", "C1", "C2", "C3", "C4", "C5", "verdict", "evidence"]]
 display(view.style.map(lambda v: COL.get(v, ""), subset=["C1", "C2", "C3", "C4", "C5"]).hide(axis="index")
         .set_properties(subset=["task", "approach"], **{"text-align": "left"}))
@@ -136,7 +143,7 @@ rows = [
   ("Case 2 · chemistry", "fault-tolerant QPE",
    f"beyond exact CI: {beyond.logical_qubits.min()}–{beyond.logical_qubits.max()} logical qubits, "
    f"{beyond.toffoli.min():.1e}–{beyond.toffoli.max():.1e} Toffolis, {beyond.qpe_days_tau10us.min()*24:.0f} h – {beyond.qpe_days_tau10us.max():.1f} d at 10 µs",
-   "Conditionally useful, long-term"),
+   "Not useful on current evidence (closest)"),
   ("Case 3 · classification", "quantum kernels",
    "balanced accuracy QK vs best classical: " + ", ".join(f"{t.split('_')[0]} {qk[t]:.2f} vs {best_classical[t]:.2f}" for t in qk.index)
    + f"; {cost3.total_shots.min():.0e}–{cost3.total_shots.max():.0e} shots per fit", "Not useful"),
@@ -148,16 +155,19 @@ display(pd.DataFrame(rows, columns=["case", "approach", "key evidence", "verdict
 md(nb, r'''
 ## 4 · What the matrix says
 
-1. **Only one pairing is conditionally useful, and one more is useful only in the long term. Both are
-   fault-tolerant quantum chemistry** (R9 molecules, R10 surfaces). Every other pairing is not useful, or unlikely
-   to be.
+1. **No pairing is useful on current evidence.** The verdict rule needs C1 and C2 to be favourable, judged against
+   the best classical method in use, approximate methods included. No row meets that. The two that **come
+   closest** are both fault-tolerant chemistry of copper-chloride corrosion (R9 molecules, R10 surfaces and
+   solids): they have a better-than-quadratic advantage over *exact* classical methods, but it has not been shown
+   that approximate methods (DMRG, selected CI, CCSD(T)) fail for them, so C1 and C2 are rated N.
 2. **Every near-term approach (QAOA, VQE, quantum ML) is unfavourable on C1–C3 at once.** A classical method
    gives the same or a better answer in milliseconds.
 3. **The type of speed-up (C2) decides.**
    - Optimisation and classification offer only heuristic or quadratic gains. A quadratic gain is too small to
      overcome the slowness of error-corrected gates at archaeological problem sizes (Babbush et al. 2021; Case 1).
    - Simulating correlated electrons offers polynomial cost where exact classical methods are combinatorial
-     (Case 2). That is the only F in column C2.
+     (Case 2), but no separation from the best approximate methods has been shown (Lee et al. 2023). No row has an
+     F in column C2.
 4. **Archaeological payoff (C5) is never favourable.**
    - For seriation, the choice of objective matters more than how well it is optimised.
    - For classification, the quantum model reaches the same groupings.
@@ -184,7 +194,7 @@ flowchart TD
 If the diagram does not render (it needs JupyterLab 4.1 or later), the same logic in words:
 * **Q1, is it actually hard?** In all three cases it was not.
 * **Q2, does accuracy matter archaeologically?** For seriation it did not.
-* **Q3, what kind of speed-up?** Only quantum simulation passed.
+* **Q3, what kind of speed-up?** Only quantum simulation comes close, and only against exact classical methods.
 * **Q4, is the input small?** Quantum ML failed here.
 * **Q5, when?** Every credible case needs fault-tolerant machines with thousands of logical qubits.
 
@@ -203,8 +213,11 @@ These controls were repeatedly missing from the studies in our rapid review:
 - public code and data
 
 ## 7 · Limits of the whole audit
-* **Small datasets.** Three case studies on small archaeological datasets and molecular models. Ratings R4, R5 and
-  R7 rest on the literature only.
+* **Small datasets.** Three case studies on small archaeological datasets and molecular models. Ratings R4, R5,
+  R7 and R10 rest on the literature only.
+* **Seriation references.** The Zuni (mean ceramic dates) and Bornholm (typological sub-periods) reference orders are
+  not independent of the data.
+* **Approximate chemistry not run.** In Case 2 no approximate classical method beyond CCSD(T) (e.g. DMRG) was run.
 * **Hand-counted gates.** Case 1's gate counts are counted by hand. Case 2 uses PennyLane's estimator, assuming a
   good initial state. Neither includes magic-state factories.
 * **Rapid review.** The literature scan was a rapid review with one AI-assisted reviewer. One key paper (D1) could

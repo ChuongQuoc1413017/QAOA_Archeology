@@ -386,13 +386,16 @@ md(nb, r'''
   exist yet, while a classical computer already solves these spaces exactly. QPE is not needed there.
 * **Beyond the exact-CI limit**, QPE needs **1,400–5,100 logical qubits** and **10⁹–10¹⁰ Toffolis**: about
   **4 hours to 4.5 days per energy** at 10 µs per Toffoli, on **2–11 million physical qubits**.
-* This is the only place in the whole audit where a quantum algorithm has a credible, super-quadratic edge.
+* This is the only place in the whole audit where a quantum algorithm has a better-than-quadratic edge, but only
+  **over exact classical methods**. That is not enough for the verdict rule, which judges C1 and C2 against the best
+  classical method in use, approximate methods included.
 
-### 7.3 Why the verdict is only "conditionally useful, long term"
+### 7.3 Why the verdict is "not useful on current evidence"
 
-1. **Approximate classical methods compete.** CCSD(T), DMRG and selected CI are not exact but are often accurate
-   enough. Lee et al. (2023) found no evidence of a *generic* exponential quantum advantage for ground-state
-   chemistry.
+1. **Approximate classical methods compete, and we did not show that they fail.** CCSD(T) recovered the dynamic
+   correlation here in under a second; DMRG and selected CI routinely treat active spaces of 30–60 orbitals. We did
+   not run them on these systems. Lee et al. (2023) found no evidence of a *generic* exponential quantum advantage
+   for ground-state chemistry. C1 and C2 are therefore rated N, not F, and the pairing does not pass the gates.
 2. **QPE needs a good starting state** (one with large overlap with the true ground state). That is not guaranteed
    for strongly correlated systems.
 3. **Real corrosion happens on surfaces and in solids.** Periodic models cost 2,292–38,598 logical qubits and about
@@ -408,15 +411,19 @@ md(nb, r'''
 
 | criterion | VQE (near-term) | QPE (fault-tolerant) |
 |---|---|---|
-| **C1** classical difficulty | U: exact CASCI < 0.2 s | F: exact CI infeasible beyond ~24 orbitals (approximations still compete) |
-| **C2** type of speed-up | U: heuristic, capped by the active space | F: polynomial vs combinatorial (against exact methods) |
+| **C1** classical difficulty | U: exact CASCI < 0.2 s | N: exact CI infeasible beyond ~24 orbitals, but approximate methods (DMRG, selected CI, CCSD(T)) not shown to fail |
+| **C2** type of speed-up | U: heuristic, capped by the active space | N: polynomial vs combinatorial only against exact methods; no shown separation from approximate methods (Lee et al. 2023) |
 | **C3** resources | U: 5–36 M shots per energy, 268–1,422 two-qubit gates | N: 1.4k–5.1k logical qubits, hours to days, 2–11 M physical qubits |
 | **C4** input / output | N: classical Hamiltonian in, many shots out | F: a small classical Hamiltonian in, one energy out |
 | **C5** archaeological payoff | N: small spaces miss most of the chemistry | N: indirect, via corrosion and inhibitor chemistry |
 
-**Conclusion.** Near-term VQE is **not useful**. Fault-tolerant QPE is the audit's one **conditionally useful,
-long-term** application. It applies to the *chemistry* behind conservation, not to archaeological inference
-itself.
+These ratings are rows R8 and R9 of the usefulness matrix (`../../usefulness_matrix/matrix.csv`).
+
+**Conclusion.** Near-term VQE is **not useful**. Fault-tolerant QPE is **not useful on current evidence**, but it is
+one of the two pairings in the audit that **come closest** (the other is QPE for surfaces and solids, row R10). It
+would become conditionally useful, in the long term, only if DMRG, selected CI and similar approximate methods were
+shown to fail for these copper-chloride systems; neither this case study nor the literature we found shows that. Its
+value would lie in the *chemistry* behind conservation, not in archaeological inference itself.
 
 **Limits of this case.**
 * Gas-phase molecular models only.

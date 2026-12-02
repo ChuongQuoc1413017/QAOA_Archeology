@@ -70,9 +70,12 @@ md(nb, r'''
 
 ### 2.1 Nine published datasets
 
-The project uses nine real datasets from two R packages (*archdata* and *folio*). Six have an **independent
-chronology**: stratigraphy, dated castle phases, or tree-ring dated wares. That lets us check how good a seriation
-is. The other three have no ground truth and are used for timing and scale.
+The project uses nine real datasets from two R packages (*archdata* and *folio*). Six have a **reference
+chronology**: stratigraphy, dated castle periods, house-generation phases, typological sub-periods, or mean ceramic
+dates from tree-ring dated wares. That lets us check how good a seriation is. Two of these references are **not
+independent of the data**: the Bornholm sub-periods are typological, and the Zuni mean ceramic dates are computed from
+the same sherd counts that are seriated. The other three datasets have no reference and are used for timing and
+scale.
 ''')
 code(nb, r'''
 DS = load_all()
@@ -503,9 +506,45 @@ finishes in **under a second**.
 
 ### 7.4 Would a better optimum change the archaeology?
 
-Experiment E2 tested this on Zuni, which has tree-ring dated wares for comparison: 50 random subsets each of 8, 12
-and 16 assemblages. It asked whether each method agrees with the true chronology better than correspondence
-analysis (CA). `median_diff` is the median difference in |τ| against CA (positive means better than CA); `wins`,
+**Accuracy on the six datasets with a reference order (experiment E1).** Six of the nine datasets have a
+chronology to compare with: stratified levels (Nelson's Pueblo San Cristóbal, Compiègne), dated castle periods
+(Boves), house-generation phases (Merzbach), typological sub-periods (Bornholm) and mean ceramic dates from
+tree-ring-dated wares (Zuni). Accuracy is $|\tau_b|$, the absolute Kendall rank correlation between the recovered
+order and the reference.
+
+**Caution.** The datasets marked * have references that are **not independent of the data**: the Bornholm
+sub-periods are typological, and the Zuni mean ceramic dates are computed from the same sherd counts that are
+seriated, which favours frequency-based orderings such as CA. For n > 23 the three "optima" are best-known values
+from large-neighbourhood search. Q-LNS is the hybrid search in which XY-QAOA re-optimises windows of 6 units; "–"
+means not run, because the dataset is small enough to solve directly.
+''')
+code(nb, r'''
+e1 = pd.read_csv(os.path.join(OLD, "e1_benchmarks.csv"))
+REF = {"compiegne": ("Compiègne", "strata"), "merzbach": ("Merzbach", "phases"), "boves": ("Boves", "dated periods"),
+       "nelson": ("Nelson", "strata"), "bornholm": ("Bornholm*", "typology"), "zuni": ("Zuni*", "ceramic dates")}
+METHODS = {"CA": "CA", "Spectral": "Spectral", "OLO": "OLO", "Path optimum": "Path", "Linear optimum": "Linear",
+           "Inertia optimum": "Inertia", "Q-LNS (XY-QAOA, inertia)": "Q-LNS"}
+sub = e1[e1.dataset.isin(list(REF)) & e1.method.isin(list(METHODS))]
+acc = sub.pivot_table(index="dataset", columns="method", values="abs_tau_b").rename(columns=METHODS)
+acc = acc.reindex(index=list(REF), columns=list(METHODS.values()))
+acc.insert(0, "n", e1.groupby("dataset").n.first().reindex(acc.index))
+acc.insert(1, "reference", [REF[d][1] for d in acc.index])
+acc.index = [REF[d][0] for d in acc.index]; acc.index.name = "dataset"
+display(acc.style.format({c: "{:.2f}" for c in METHODS.values()}, na_rep="–")
+        .set_caption("Seriation accuracy |τ_b| against the reference order (* = reference not independent of the data)"))
+''')
+md(nb, r'''
+* On the three smallest datasets (Compiègne, Merzbach, Boves) every method recovers the same order.
+* On Nelson's stratified levels the exact optima (0.87–0.91) do better than CA (0.73).
+* On Bornholm most methods score about 0.80. On Zuni CA (0.95) beats the inertia and linear optima (0.85, 0.84) and
+  the path optimum (0.22). Both references favour CA-like orderings, so these two rows must be read with care.
+* The hybrid quantum search (Q-LNS) reaches the same accuracy as the exact optimum wherever both were run.
+* **No objective is best everywhere**: the choice of objective and of reference matters more than the quality of
+  the solver.
+
+**Zuni subsets (experiment E2).** E2 drew 50 random subsets of the Zuni data at each of n = 8, 12, 16 and 20 and
+asked whether each method agrees with the Zuni reference better than correspondence analysis (CA). The same caution
+applies: the reference is computed from the same counts and favours CA. `median_diff` is the median difference in |τ| against CA (positive means better than CA); `wins`,
 `ties` and `losses` count subsets; `p_holm` is a Holm-corrected Wilcoxon test.
 ''')
 code(nb, r'''
@@ -513,9 +552,10 @@ e2 = pd.read_csv(os.path.join(OLD, "e2_significance_vs_CA.csv"))
 display(e2[["n", "method", "median_diff", "wins", "ties", "losses", "p_holm"]].round(3))
 ''')
 md(nb, r'''
-No method beats plain correspondence analysis. At n = 8 the exact inertia and linear optima tie with it; at
-n = 12 and 16 every exact optimum is **significantly worse** than CA. So even a perfect, instant quantum optimiser
-would **not** give a better chronology. The choice of objective and dissimilarity matters more than
+No method beats plain correspondence analysis on the Zuni subsets. At n = 8 the exact inertia and linear optima tie
+with it (Holm-corrected p = 0.22); at n = 12, 16 and 20 every exact optimum is **significantly worse** than CA
+(p < 10⁻⁴). Together with the six-dataset table: a better optimum does not consistently give a better chronology,
+so even a perfect, instant quantum optimiser would **not** reliably improve the archaeology. The choice of objective and dissimilarity matters more than
 solving the optimisation exactly.
 ''')
 
@@ -529,7 +569,7 @@ md(nb, r'''
 | **C2** type of speed-up | U / N | QAOA is heuristic; Grover is at best quadratic over enumeration and none over DP |
 | **C3** resources | U | QAOA fails at n = 3–4 on a noise model; Grover wins only at n ≈ 16–19 after days to decades, with 185–254 logical qubits |
 | **C4** input / output | F (Grover) / N (QAOA) | small classical input (the matrix D); one ordering out |
-| **C5** archaeological payoff | U | exact optima are not more accurate than CA (E2) |
+| **C5** archaeological payoff | U | a better optimum does not consistently give a better chronology (six referenced datasets, E1; Zuni subsets, E2) |
 
 **Conclusion.** For seriation a quantum computer offers **no practical advantage at any size**, now or with fault
 tolerance. The search space is huge, but the problem is not hard in the way that would matter.
@@ -537,6 +577,8 @@ tolerance. The search space is huge, but the problem is not hard in the way that
 **Caveats.**
 * The Toffoli counts are hand-counted. An error of 2–10× moves the crossover by only 1–2 assemblages.
 * Classical timings come from one laptop.
+* The Zuni and Bornholm reference orders are not independent of the data (mean ceramic dates computed from the same
+  counts; typological sub-periods).
 * Better quantum algorithms (for example quantum dynamic programming) could narrow the gap, but at best by a
   polynomial factor.
 

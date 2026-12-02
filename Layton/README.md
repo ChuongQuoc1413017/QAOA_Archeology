@@ -11,11 +11,11 @@ question:
 | Case | Task | Quantum approach | Result |
 |---|---|---|---|
 | 1 | Seriation (relative dating) | QAOA now; Grover search with fault tolerance | Not useful. Classical solvers finish in seconds. The QAOA noise-model run gives no valid orderings at n = 4. Grover never beats dynamic programming; for the inertia objective it wins only at n ≈ 16–19, with runs of days to decades. |
-| 2 | Bronze-disease chemistry (CuCl, [CuCl₄]²⁻) | VQE now; phase estimation (QPE) with fault tolerance | VQE adds nothing. QPE goes beyond exact classical methods with about 1,400–5,100 logical qubits and hours to days per energy: **conditionally useful, long-term**. |
+| 2 | Bronze-disease chemistry (CuCl, [CuCl₄]²⁻) | VQE now; phase estimation (QPE) with fault tolerance | VQE adds nothing. QPE goes beyond exact classical methods with about 1,400–5,100 logical qubits and hours to days per energy, but no advantage over approximate methods (DMRG, selected CI) has been shown: **not useful on current evidence, closest candidate**. |
 | 3 | Classifying finds (pottery, glass, vessel form) | Quantum-kernel SVM | Not useful. Never significantly better than classical models, and 1–7 M shots per fit. |
 
 The usefulness matrix rates 10 pairings of task and approach on five criteria: classical difficulty, type of
-speed-up, resources, input/output cost and archaeological payoff. Only fault-tolerant chemistry survives.
+speed-up, resources, input/output cost and archaeological payoff. On current evidence none is useful; fault-tolerant chemistry comes closest.
 
 ## Folder guide
 
