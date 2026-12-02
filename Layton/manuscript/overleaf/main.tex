@@ -1,7 +1,7 @@
-%% Springer Nature LaTeX template (sn-jnl), author-year style for the Journal of Archaeological Method and Theory.
-%% Compile on Overleaf with pdfLaTeX. sn-jnl.cls and the bst files come from the Overleaf
+%% Springer Nature LaTeX template (sn-jnl), Springer basic author-date reference style, with line numbers.
+%% Compile on Overleaf with pdfLaTeX. sn-jnl.cls and sn-basic.bst come from the Overleaf
 %% "Springer Nature LaTeX Template" project (see README.txt).
-\documentclass[pdflatex,sn-apa]{sn-jnl}
+\documentclass[pdflatex,sn-basic,lineno]{sn-jnl}
 
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
@@ -16,7 +16,7 @@
 
 \begin{document}
 
-\title[Usefulness of quantum algorithms for archaeology]{How useful are quantum algorithms for archaeology? An empirical evaluation of computational advantage and archaeological validity in three case studies}
+\title[Usefulness of quantum algorithms for archaeology]{How useful are quantum algorithms for archaeology? Three benchmarked case studies and a usefulness audit}
 
 \author*[1,2]{\fnm{Quoc Chuong} \sur{Nguyen}}\email{nguyenquocchuong2@duytan.edu.vn}
 
@@ -24,7 +24,7 @@
 
 \affil[2]{\orgdiv{Faculty of Natural Sciences}, \orgname{Duy Tan University}, \orgaddress{\city{Da Nang}, \postcode{550000}, \country{Vietnam}}}
 
-\abstract{Quantum computing has begun to appear in heritage research, but archaeologists cannot yet judge whether a proposed application could outperform classical methods or improve archaeological inference. We evaluate this question empirically. A rapid review with citation chasing found nine studies that apply or propose quantum algorithms for heritage problems, eight of them from 2025--2026; every reported implementation ran on a classical simulator, and none showed a controlled advantage. Three case studies then compared quantum and classical methods on archaeological data. In seriation, classical solvers certified exact optima for up to about 22 assemblages and reached best-known solutions for larger datasets within seconds, the quantum approximate optimisation algorithm produced no valid ordering of four assemblages on a hardware noise model, and fault-tolerant Grover search never beat dynamic programming. Whether an optimum gave a better chronology depended on the reference order: optima beat correspondence analysis where references were independent of the counts and lost where references were built from them. In classifying pottery, glass and vessel shapes, quantum kernels were never significantly better than classical models and needed millions of circuit runs. For copper--chloride models relevant to bronze corrosion, fault-tolerant phase estimation would go beyond exact classical methods, but selected configuration interaction treated comparable problems in minutes on a laptop. Rated on computational and archaeological criteria, none of ten task--approach pairings is useful on current evidence. The cases show that computational performance must be judged with the validity of the archaeological inference and the interpretive value of a better solution.}
+\abstract{Quantum computing has begun to appear in heritage research, but archaeologists cannot yet judge whether a proposed application could outperform classical methods or improve archaeological inference. We evaluate this question empirically. A rapid review with citation chasing found nine studies that apply or propose quantum algorithms for heritage problems, eight of them from 2025--2026; every reported implementation ran on a classical simulator, and none showed a controlled advantage. Three case studies then compared quantum and classical methods on archaeological data. In seriation, classical solvers certified exact optima for up to 21--23 assemblages (12 for one objective) and reached best-known solutions for larger datasets within seconds, the quantum approximate optimisation algorithm produced no valid ordering of four assemblages on a hardware noise model, and fault-tolerant Grover search never beat dynamic programming. Against independent reference orders, optima tied correspondence analysis on two datasets and beat it on one; against references built from the same counts, they did worse. In classifying pottery, glass and vessel shapes, quantum kernels were never significantly better than classical models and needed millions of circuit runs. For copper--chloride models relevant to bronze corrosion, fault-tolerant phase estimation would go beyond exact classical methods, but selected configuration interaction treated comparable problems in minutes on a laptop. Rated on computational and archaeological criteria, none of ten task--approach pairings is useful on current evidence. The cases show that computational performance must be judged with the validity of the archaeological inference and the interpretive value of a better solution.}
 
 \keywords{quantum computing, seriation, archaeometry, machine learning, corrosion, method evaluation}
 
@@ -54,10 +54,13 @@ interpretation?} We distinguish three levels at which a computational method can
 validity} asks whether it solves the stated problem correctly, and better or faster than existing methods.
 \emph{Archaeological validity} asks whether its results agree with independent archaeological evidence.
 \emph{Interpretive significance} asks whether a better result would change an interpretation of chronology, provenance or
-past behaviour. Evaluations of quantum methods usually stop at the first level. We test all three with a rapid review and
+past behaviour. Evaluations of quantum methods usually stop at the first level. We combine a rapid review with
 three case studies in different algorithm families, each benchmarked against strong classical methods on archaeological
 data: seriation by quantum optimisation, copper--chloride chemistry by quantum simulation, and classification of finds by
-quantum machine learning. A null result counts as a finding, and we state where our choices favour the quantum side.
+quantum machine learning. All three cases test computational validity. Archaeological validity is tested directly only in Case~1, whose
+reference orders come from stratigraphy and dating, and partly in Case~3, whose classes are archaeologically assigned
+sources and forms; Case~2 has no archaeological test, and its interpretive significance is argued, not measured. A null
+result counts as a finding, and we state where our choices favour the quantum side.
 
 \section{Background}
 
@@ -135,11 +138,14 @@ We used nine published datasets of 5--77 assemblages, graves or levels (Online R
 M\"unsingen-Rain graves (\citealp{hodson1968}), the central Mississippi Valley assemblages (\citealp{lipo2015}) and the
 Tell el-Far'ah graves (\citealp{mcclellan1979}), all distributed in the archdata and folio R packages
 (\citealp{carlson2017}; \citealp{frerebeau2025}). Six have a reference order: stratified levels at
-Pueblo San Cristobal (\citealp{nelson1916}) and Compi\`egne (\citealp{lacroix1997}), dated periods at Boves
+Pueblo San Crist\'obal (\citealp{nelson1916}) and Compi\`egne (\citealp{lacroix1997}), dated periods at Boves
 (\citealp{racinet2002}), house-generation phases at Merzbach (\citealp{crema2016}), typological sub-periods for the
 Bornholm graves (\citealp{orsnes1966}; \citealp{nielsen1988}), and mean ceramic dates for Zuni (\citealp{peeples2012}). The Bornholm and Zuni
 references are not independent of the data: the first is typological, and the second is computed from the same sherd
-counts that are seriated. Accuracy is the absolute Kendall rank correlation $|\tau_b|$ with the reference.
+counts that are seriated. The Merzbach phases were built partly from the pottery decoration that is seriated here, so
+their independence is uncertain; we report Merzbach but leave it out of both group means. The three datasets without a
+reference order contribute only to timings. Accuracy is the absolute Kendall rank correlation $|\tau_b|$ with the
+reference. Site locations, with coordinates in degrees, minutes and seconds and their sources, are in Online Resource 7.
 
 With Brainerd--Robinson dissimilarities we optimised three objectives: the shortest Hamiltonian path (path), Hubert's
 linear criterion (linear; \citealp{hubert2001}) and inertia, equivalent to the NP-hard 2-SUM problem
@@ -149,8 +155,9 @@ dynamic programme (\citealp{held1962}), a subset programme for linear, and enume
 inertia. A second comparison used 50 random Zuni subsets at each of n = 8, 12, 16 and 20, with Wilcoxon tests against CA
 and Holm correction. The near-term quantum arm formulated each objective as a quadratic unconstrained binary optimisation problem (QUBO;
 $n^2$ qubits with one-hot penalty terms), whose penalty weight we tested at 0.02--2 times a proven sufficient bound, and
-as constraint-preserving XY-mixer QAOA (\citealp{hadfield2019}). Both ran in
-noiseless simulation and on the noise model of a 156-qubit IBM Heron device (depth $p = 1$, no error mitigation), and a
+as constraint-preserving XY-mixer QAOA (\citealp{hadfield2019}). Noiseless XY-QAOA was simulated exactly within the subspace of valid orderings
+for n $\le$ 10, at depths up to $p = 4$ ($p = 3$ at n = 10); both formulations also ran on the noise model of a 156-qubit
+IBM Heron device (depth $p = 1$, no error mitigation), and a
 hybrid search (Q-LNS) in which QAOA re-optimises windows of six units. The fault-tolerant arm costed Grover
 minimum-finding over the $n!/2$ orderings, with oracle Toffoli gates counted from primitive arithmetic
 (\citealp{gidney2018}), a surface code at physical error rate 10$^{-3}$ and Toffoli times of 1--100\,\textmu{}s, against
@@ -181,13 +188,17 @@ Three archdata tasks were used: Romano-British pottery assigned to region from n
 \citealp{tubb1980}), Romano-British glass assigned to furnace site from eleven elements (n = 105, 2 classes;
 \citealp{jackson1992}) and Danish Funnel Beaker (TRB) vessels assigned to form from 16 shape landmarks (n = 118, 3 classes;
 \citealp{madsent1988}). Compositions were log-transformed, standardised and reduced to 4 or 8 principal components,
-fitted on training folds only. A support vector machine on a ZZ-feature-map fidelity kernel (\citealp{havlicek2019}) with
+fitted on training folds only; we used logarithms rather than log-ratio transforms (\citealp{aitchison1986};
+\citealp{baxter2006}) because every model received the same input, so the choice affects absolute scores but not the
+quantum--classical comparison. A support vector machine on a ZZ-feature-map fidelity kernel (\citealp{havlicek2019}) with
 a bandwidth parameter (\citealp{shaydulin2022}) was compared with linear discriminant analysis (LDA), logistic
 regression, k-nearest neighbours, random forest, an RBF-kernel SVM and a majority-class baseline. All models were tuned
 with the same nested procedure (5-fold cross-validation repeated 10 times, inner 3-fold search) and scored by balanced
 accuracy. Differences were tested with the corrected resampled t-test (\citealp{nadeau2003}), which gives 95\,\%
 confidence intervals; the primary comparison, quantum kernel against RBF-SVM, was Holm-corrected over the three tasks, and
-0.05 balanced accuracy (about one find in twenty) was taken as the smallest difference of practical interest.
+0.05 balanced accuracy (about one find in twenty) was taken as the smallest difference of practical interest. Whether a
+quantum gain of that size can be excluded was judged from one-sided 95\,\% upper bounds (a non-superiority test,
+unadjusted unless stated).
 Finite-shot runs, an extended bandwidth grid, three further random seeds, fixed dimensions of 2 and 6, and circuit
 counts gave the effects of noise, tuning, resampling, dimension and cost (Online Resources 4 and 6).
 
@@ -233,29 +244,29 @@ Study & Task & Quantum method & Platform & Classical comparison\\
 \subsection{Case 1: seriation}
 
 \textbf{Classical methods are fast at archaeological sizes.} Exact or best-known optima for all three objectives were
-reached in at most 2\,s on every dataset; the dynamic programmes certify optimality up to n $\approx$ 21--23 in seconds to
-minutes, and CA takes under 0.1\,s.
+reached in at most 2\,s on every dataset; the dynamic programmes certify optimality for the path and linear objectives up to
+n = 21--23 in seconds to minutes, enumeration certifies inertia optima up to n = 12, and CA takes under 0.1\,s.
 
 \textbf{Whether an optimum gives a better chronology depends on the reference} (Table~\ref{tab:seriation}). Where the
-reference is independent of the counts (Nelson, Compi\`egne, Boves), the exact optima matched or beat CA (mean
-$|\tau_b|$ 0.91--0.92 against 0.86), mainly on Nelson's levels (0.87--0.91 against 0.73), the difference between about
-two and about six of 45 pairs of levels out of order, enough to merge or split ceramic phases. Where the reference is
-built from the same finds (Zuni, Bornholm), CA did better (0.88 against 0.82 for the inertia and linear optima and 0.45
-for the path optimum), and in the Zuni subsets the optima tied CA at n = 8 and were worse at larger n (p \textless{}
+reference is independent of the counts (Nelson, Compi\`egne, Boves), the exact optima tied CA on Compi\`egne and Boves
+and beat it only on Nelson's ten levels (0.87--0.91 against 0.73), about two rather than about six of 45 pairs of levels
+out of order; the higher group means (0.91--0.92 against 0.86) therefore rest on a single dataset. Where the reference is
+built from the same finds (Zuni, Bornholm), CA did better on Zuni and tied on Bornholm (group means 0.88 against 0.82 for
+the inertia and linear optima and 0.45 for the path optimum), and in the Zuni subsets the optima tied CA at n = 8 and were worse at larger n (p \textless{}
 10$^{-4}$). Apparent accuracy thus depends as much on how the reference was built as on the method, an instance of the
 ``seriation multiverse'' of \citet{glowacki2026}; these conclusions hold for the three objectives tested. For
 archaeological payoff the decisive point is simpler: a quantum solver can at best return the exact optimum, which
-classical solvers already return, and Q-LNS matched the exact optimum wherever both were run.
+classical solvers already return wherever it can be certified and match with best-known values beyond, and Q-LNS matched the exact optimum wherever both were run.
 
 \begin{table}[t]
-\caption{Seriation accuracy, $|\tau_b|$ against the reference order. *Reference not independent of the data. For n \textgreater{} 23 the ``optima'' are best-known values from large-neighbourhood search; --: not run}\label{tab:seriation}
+\caption{Seriation accuracy, $|\tau_b|$ against the reference order. *Reference not independent of the data. \textdagger{}Independence of the reference uncertain; left out of the group means. For n \textgreater{} 23 the ``optima'' are best-known values from large-neighbourhood search; --: not run}\label{tab:seriation}
 \footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrcccccccc@{}}
 \toprule
 Dataset & n & Reference & CA & Spectral & OLO & Path & Linear & Inertia & Q-LNS\\
 \midrule
 Compi\`egne & 5 & strata & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & --\\
-Merzbach & 8 & phases & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00\\
+Merzbach\textdagger{} & 8 & phases & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00\\
 Boves & 8 & dated periods & 0.86 & 0.86 & 0.86 & 0.86 & 0.86 & 0.86 & 0.86\\
 Nelson & 10 & strata & 0.73 & 0.73 & 0.91 & 0.91 & 0.87 & 0.87 & 0.87\\
 Bornholm* & 77 & typology & 0.81 & 0.81 & 0.48 & 0.68 & 0.80 & 0.80 & 0.80\\
@@ -276,13 +287,15 @@ $\sqrt{n!}$ outgrows the $2^n$ of dynamic programming from n = 9, and quantum se
 slower. For inertia, Grover search beats single-core enumeration only at n = 16--19, where both need days to decades and
 185--254 logical qubits; with 10$^{3}$ classical cores the crossover moves to n = 21--24 and 20 to 300,000 years of
 quantum run time, while heuristics reach the best-known values in under a second. A tenfold error in our gate counts moves
-the crossover by one or two units.
+the crossover by one or two units. Because the exact classical baseline for inertia is plain enumeration, these
+crossovers are optimistic for the quantum side; a branch-and-bound solver would move them further.
 
 \begin{table}[t]
 \caption{Resource accounting for fault-tolerant Grover minimum-finding on the inertia objective (surface code, physical
 error rate 10$^{-3}$, 1\,\% failure budget, 10\,\textmu s per Toffoli), against exact classical enumeration on one core.
 Physical qubits count data qubits only; magic-state factories and routing are excluded, which favours the quantum side.
-Crossover at n = 18 (n = 16 at 1\,\textmu s, n = 19 at 100\,\textmu s per Toffoli)}\label{tab:grover}
+Crossover at n = 18 (n = 16 at 1\,\textmu s, n = 19 at 100\,\textmu s per Toffoli), an optimistic lower bound because the
+classical baseline is enumeration}\label{tab:grover}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{@{}r*{7}{>{\raggedleft\arraybackslash}X}@{}}
@@ -329,13 +342,15 @@ that neither approach yet captures, and that experiments on the objects themselv
 \textbf{No advantage on any task} (Fig.~\ref{fig:evidence}c). Balanced accuracy for the quantum kernel was 0.950
 (pottery), 0.876 (glass) and 0.724 (TRB form), against best classical scores of 0.964, 0.896 and 0.870. Against the
 RBF-SVM the differences were $-$0.014 (95\,\% CI $-$0.059 to 0.032), $-$0.016 ($-$0.084 to 0.051) and $-$0.117
-($-$0.232 to $-$0.001), none significant after Holm correction; a quantum gain of 0.05 or more is excluded on pottery and
-TRB form; on glass the upper bound reaches 0.051. Extending the bandwidth grid raised the TRB score to 0.857
-(difference +0.016, $-$0.084 to 0.115), so with that extra tuning, which no classical model received, a TRB gain of up
-to about 0.11 can no longer be excluded; with 1,024 shots per kernel entry the score fell to 0.673. The result does not depend on the
+($-$0.232 to $-$0.001), none significant after Holm correction, although on TRB form the quantum kernel was nominally worse than the RBF-SVM
+($p$ = 0.048) and logistic regression ($p$ = 0.008) before correction. One-sided 95\,\% upper bounds were 0.024, 0.040
+and $-$0.020, so a quantum gain of 0.05 or more is excluded on all three tasks; with a Bonferroni adjustment over the
+three tasks the glass bound rises to 0.057. Extending the bandwidth grid raised the TRB score to 0.857
+(difference +0.016, $-$0.084 to 0.115; one-sided upper bound 0.099), so with that extra tuning, which no classical model
+received, a TRB gain of up to about 0.10 can no longer be excluded; with 1,024 shots per kernel entry the score fell to 0.673. The result does not depend on the
 random seed or the feature dimension: with three further seeds, and with the dimension fixed at 2 or 6 instead of chosen
 from 4 and 8, the quantum kernel scored below the RBF-SVM in all 15 runs (differences $-$0.006 to $-$0.136; upper
-95\,\% bounds $-$0.013 to 0.110, the largest at two dimensions, where both models are near chance on TRB form). A single fit needs 1--7 million shots,
+limits of the two-sided 95\,\% intervals $-$0.013 to 0.110, the largest at two dimensions, where both models are near chance on TRB form). A single fit needs 1--7 million shots,
 while the RBF-SVM fits in under 1\,ms, and the 4--8-qubit circuits can be simulated exactly on a laptop.
 
 \textbf{Accuracy is not provenance.} Higher accuracy would not by itself improve interpretation: the classes are fixed in
@@ -348,12 +363,12 @@ published quantum studies, lie within the fold-to-fold variation of these datase
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{figures/Fig1.pdf}
-\caption{Evidence from the three case studies; blue marks classical and orange quantum methods, and line style and markers repeat the distinction. \textbf{(a)} Case 1: time to the exact seriation optimum for fault-tolerant Grover search (line: 10\,\textmu s per Toffoli; band: 1--100\,\textmu s) and exact classical solvers on one core (dots: measured; dashes: extrapolated); crosses: classical heuristics on the nine datasets. \textbf{(b)} Case 2: determinants for exact configuration interaction (shading: beyond the largest exact calculation) and QPE run time per energy, for CuCl (filled) and [CuCl$_4$]$^{2-}$ (open); the dip at 17 orbitals reflects a single hole. \textbf{(c)} Case 3: balanced accuracy (dots: mean; lines: 10th--90th percentile of 50 test folds; thin line: best classical mean; dashed line: majority class)}\label{fig:evidence}
+\caption{Evidence from the three case studies; blue marks classical and orange quantum methods, and line style and markers repeat the distinction. \textbf{(a)} Case 1: time to the exact seriation optimum for fault-tolerant Grover search (line: 10\,\textmu s per Toffoli; band: 1--100\,\textmu s) and exact classical solvers on one core (dots: measured; dashes: extrapolated); crosses: classical heuristics on the nine datasets. \textbf{(b)} Case 2: determinants for exact configuration interaction (shading: beyond the largest exact calculation) and QPE run time per energy, for CuCl (filled) and [CuCl$_4$]$^{2-}$ (open); the dip at 17 orbitals arises because that active space is filled except for a single hole, which leaves few ways to place the electrons. \textbf{(c)} Case 3: balanced accuracy (dots: mean; lines: 10th--90th percentile of 50 test folds; thin line: best classical mean; dashed line: majority class)}\label{fig:evidence}
 \end{figure}
 
 \section{Discussion}
 
-\subsection{The usefulness matrix}
+\subsection{The usefulness matrix}\label{sec:matrix}
 
 On current evidence no pairing is useful (Fig.~\ref{fig:matrix}). Every near-term pairing is unfavourable on C1, C2 and
 C3 together, and C5 is never favourable. The two closest are fault-tolerant simulation of copper--chloride molecules and
@@ -363,10 +378,20 @@ how many one-level upgrades each pairing would need to become useful: two for th
 seriation, four for routing, Bayesian chronology and VQE, and five or six for the rest (Online Resource 5). No verdict
 changes with a single upgrade.
 
+The ten pairings were chosen by one rule: each algorithm family is represented by the archaeological tasks to which it
+has been applied or proposed in the reviewed studies, or, where none exists, by the task class that is its standard
+target (combinatorial ordering for optimisation, Monte Carlo integration for sampling, correlated electrons for
+simulation), with near-term and fault-tolerant versions rated separately. The rule leaves out problems in the
+anthropological sciences that no quantum study has yet addressed: kinship, admixture and phylogenetic inference from
+ancient genomes, Bayesian isotope mixing models, and Bayesian chronologies with thousands of radiocarbon dates. These are
+larger than the problems examined here, so C1 is less clearly unfavourable. But their cost lies in sampling and in data
+volume, where the known quantum speed-ups are at most quadratic (C2) and loading genome-scale data is expensive (C4), so
+we would expect the same verdicts; we have not tested this.
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/Fig2.pdf}
-\caption{Usefulness matrix: ten pairings of an archaeological task with a quantum approach, rated on C1--C5, with the verdict from the rule in Section~\ref{sec:criteria}. Rows are grouped by algorithm family; ``closest'' marks the two pairings nearest to usefulness. NISQ: near-term device; FT: fault-tolerant machine. Reasons for each rating are in Online Resource~5}\label{fig:matrix}
+\caption{Usefulness matrix: ten pairings of an archaeological task with a quantum approach, rated on C1--C5, with the verdict from the rule in Section~\ref{sec:criteria}. Rows are grouped by algorithm family and chosen by the rule in Section~\ref{sec:matrix}; ``closest'' marks the two pairings nearest to usefulness. NISQ: near-term device; FT: fault-tolerant machine. Reasons for each rating are in Online Resource~5}\label{fig:matrix}
 \end{figure}
 
 \subsection{Why the type of speed-up decides}
@@ -394,7 +419,9 @@ objective), and solving the objective more exactly addresses none of them. For c
 inform the stability of nantokite and the copper(II) hydroxychlorides at museum humidity, or how inhibitors such as
 benzotriazole bind to copper(I) chloride. Both concern surfaces in water, the most expensive systems to model
 (\citealp{nguyen2026}), and both are answered today by experiment (\citealp{scott2002}). Computation could complement
-experiment for steps that experiments cannot isolate, but it would not change what a conservator does.
+experiment for steps that experiments cannot isolate, and could change practice indirectly, through better-founded
+storage humidity thresholds or choice of inhibitor, but it would not replace the experiments on which those decisions
+rest.
 
 We condense this into a five-question flowchart (Fig.~\ref{fig:flowchart}) and a ten-item checklist (Box 1) drawn from
 the controls repeatedly missing in the studies we appraised. A problem passes only if the answers to questions 1--4 are
@@ -404,7 +431,10 @@ method before any claim of advantage. Question~5 is not a gate: nearly every suc
 not should be checked with care. A pilot on today's hardware is not a substitute for that estimate. The flowchart and checklist also serve funders and
 heritage agencies that receive proposals for quantum projects, and conservators asked to judge claims about materials:
 a proposal that cannot answer the first three questions, or omits the first three items of Box~1, is not yet a test of
-quantum advantage.
+quantum advantage. Items 1--3, 5, 6 and 10 can be checked from a proposal's text without quantum expertise; the resource
+estimate in the last step of Fig.~\ref{fig:flowchart} is the applicant's responsibility and should be checked by an
+independent specialist. Heritage budgets are small, and money spent on quantum pilots that cannot pass the flowchart is
+money not spent on fieldwork, analysis or conservation.
 
 \begin{figure}[t]
 \centering
@@ -456,11 +486,12 @@ with evidence that DMRG and selected configuration interaction fail for the rele
 \begin{itemize}
 \item \emph{Literature coverage.} The review used two databases and one reviewer working with an AI assistant, and the
 check on title screening covered a 20\,\% sample; four studies were read in full and five could be assessed only from
-abstracts or metadata.
+abstracts or metadata. The usefulness ratings were made by one rater and were not checked by a second.
 \item \emph{Archaeological data.} The three case studies are not a statistical sample of archaeological problems; the
-Zuni and Bornholm seriation references are not independent of the data; and Case~3 used three small datasets, on which a
-quantum gain of 0.05 or more is excluded for pottery and TRB form but not for glass (upper bound 0.051), nor for TRB form
-once the bandwidth grid is extended (upper bound 0.115).
+Zuni and Bornholm seriation references are not independent of the data, that of Merzbach may not be, and the advantage of
+the optima over CA rests on one dataset (Nelson); and Case~3 used three small datasets, on which a quantum gain of 0.05
+or more is excluded by unadjusted one-sided bounds but not, for glass, after a Bonferroni adjustment (0.057), nor for TRB
+form once the bandwidth grid is extended (0.099). Compositions were log-transformed rather than log-ratio transformed.
 \item \emph{Computational benchmarking.} Three seriation objectives were tested; the noise-model runs used no error
 mitigation; VQE was noiseless; Case~3 used three datasets and four random seeds; DMRG was not run, and selected configuration interaction did not converge for the largest
 {[}CuCl$_{4}${]}$^{2-}$ space.
@@ -490,7 +521,8 @@ performance but by whether it produces more reliable archaeological knowledge an
 \backmatter
 
 \bmhead{Supplementary information}
-Online Resource 1: review protocol, search strings, record lists, screening decisions and appraisal table. Online Resources 2--4: notebooks for Cases 1--3 (datasets, methods, computational details, tests and resource estimates). Online Resource 5: usefulness matrix with reasons and robustness counts. Online Resource 6: result tables (CSV).
+Online Resource 1: review protocol, search strings, record lists, screening decisions and appraisal table. Online Resources 2--4: notebooks for Cases 1--3 (datasets, methods, computational details, tests and resource estimates). Online Resource 5: usefulness matrix with reasons and robustness counts. Online Resource 6: result tables (CSV). Online Resource 7: locations of the sites whose data are analysed, with
+coordinates in degrees, minutes and seconds, the reference point and the source of each (CSV).
 
 \section*{Statements and Declarations}
 
@@ -498,8 +530,9 @@ Online Resource 1: review protocol, search strings, record lists, screening deci
 \item \textbf{Funding:} This research did not receive any specific grant from funding agencies in the public, commercial or not-for-profit sectors.
 \item \textbf{Competing interests:} The author has no relevant financial or non-financial interests to disclose.
 \item \textbf{Ethics approval:} Not applicable. The study uses previously published data and involves no human participants or animals.
-\item \textbf{Data availability:} The archaeological datasets are previously published and are distributed in the archdata and folio R packages (\citealp{carlson2017}; \citealp{frerebeau2025}); their sources are cited in Section~\ref{sec:methods}. All result tables are provided as Online Resource~6 and in the repository below.
-\item \textbf{Code availability:} All code and notebooks are openly available on GitHub at \href{https://github.com/ChuongQuoc1413017/QAOA_Archeology}{\texttt{https://github.com/ChuongQuoc1413017/QAOA\_Archeology}} (folder \texttt{Layton}) and as Online Resources 1--5.
+\item \textbf{Consent to participate and consent for publication:} Not applicable.
+\item \textbf{Data availability:} The archaeological datasets are previously published and are distributed in the archdata and folio R packages (\citealp{carlson2017}; \citealp{frerebeau2025}); their sources are cited in Section~\ref{sec:methods}, and site coordinates are given in Online Resource~7. All result tables are provided as Online Resource~6 and in the repository below.
+\item \textbf{Code availability:} All code and notebooks are openly available on GitHub at \href{https://github.com/ChuongQuoc1413017/QAOA_Archeology}{\texttt{https://github.com/ChuongQuoc1413017/QAOA\_Archeology}} (folder \texttt{Layton}) and as Online Resources 1--5 and 7.
 \item \textbf{Author contributions:} Quoc Chuong Nguyen: conceptualisation, methodology, software, formal analysis, investigation, writing -- original draft, writing -- review and editing.
 \item \textbf{Author information:} Quoc Chuong Nguyen, ORCID \url{https://orcid.org/0000-0002-3260-9967}.
 \item \textbf{Use of AI tools:} An AI assistant (Claude, Anthropic) was used for literature screening, code development and drafting of the text, as described in Section~\ref{sec:methods}. The author checked all analyses, results and references and takes full responsibility for the content.

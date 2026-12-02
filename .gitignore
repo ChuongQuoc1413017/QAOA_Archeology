@@ -1,0 +1,32 @@
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS and editor files
+.DS_Store
+.Rhistory
+.Rproj.user/
+.vscode/
+.idea/
+
+# Downloaded datasets: fetched from CRAN at run time and checked by SHA-256, not redistributed
+data/raw/
+
+# Third-party full texts (copyright): keep them locally only
+Layton/lit_scan/fulltext/
+
+# Generated archive (rebuild from Layton/manuscript/overleaf/)
+Layton/manuscript/overleaf.zip
+
+# Secrets, e.g. a saved IBM Quantum account
+.env
+*.qiskit*
+qiskit-ibm.json
+Layton/manuscript/_body.md

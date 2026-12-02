@@ -1,0 +1,44 @@
+{
+  "title": "QAOA_Archeology: quantum optimisation for archaeological seriation and a usefulness audit of quantum algorithms for archaeology",
+  "upload_type": "software",
+  "version": "0.6.0",
+  "description": "Code, results and figures for a benchmark of quantum optimisation (QUBO annealing, X- and XY-mixer QAOA, Grover-mixer QAOA, hybrid quantum large-neighbourhood search) for archaeological seriation on nine published datasets from four continents, with exact valid-subspace simulation up to 100-qubit circuits, gate-level noise models, cost-fair classical baselines and landscape analysis. Datasets are fetched at run time from CRAN (archdata 1.2-1, folio 1.5.1) and are not redistributed. Version 0.6.0 adds Layton/, a usefulness audit of quantum algorithms for archaeology: a rapid review, three case studies (seriation resource estimate for fault-tolerant Grover search; bronze-disease chemistry with VQE and phase-estimation resource estimates; quantum-kernel classification of pottery, glass and vessel-form data), a five-criterion usefulness matrix, a decision flowchart and explanatory notebooks.",
+  "creators": [
+    {
+      "name": "Nguyen, Quoc Chuong",
+      "affiliation": "Institute of Fundamental and Applied Sciences, Duy Tan University"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "seriation",
+    "archaeology",
+    "relative chronology",
+    "QUBO",
+    "QAOA",
+    "XY mixer",
+    "quantum optimisation",
+    "quantum advantage",
+    "quantum machine learning",
+    "quantum chemistry",
+    "archaeometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.jas.2012.04.040",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1038/srep39122",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.187558",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "access_right": "open"
+}

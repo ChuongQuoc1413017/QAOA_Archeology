@@ -1,6 +1,6 @@
-"""Build the Electronic Supplementary Material (Online Resources 1-6) for the JAMT submission.
+"""Build the Electronic Supplementary Material (Online Resources 1-7) for the Archaeological and Anthropological Sciences submission.
 
-JAMT asks that each supplementary file state the article title, journal name, author names, and the affiliation and
+The journal asks that each supplementary file state the article title, journal name, author names, and the affiliation and
 e-mail address of the corresponding author, and that files be named ESM_1, ESM_2, ... in the order cited.
 
   ESM_1.pdf    Online Resource 1: review protocol, search strings, screening decisions, appraisal
@@ -9,6 +9,7 @@ e-mail address of the corresponding author, and that files be named ESM_1, ESM_2
   ESM_4.ipynb  Online Resource 4: Case 3 notebook (classification)
   ESM_5.ipynb  Online Resource 5: usefulness-matrix notebook
   ESM_6.zip    Online Resource 6: result tables (CSV)
+  ESM_7.csv    Online Resource 7: site coordinates (from ../site_coordinates/site_coordinates.csv)
 
 Run from this folder:  python build_supplement.py   (needs Google Chrome for the PDF; writes ./supplement/)
 """
@@ -31,9 +32,8 @@ LAYTON = HERE.parent
 OUT = HERE / "supplement"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-TITLE = ("How useful are quantum algorithms for archaeology? An empirical evaluation of computational advantage and "
-         "archaeological validity in three case studies")
-JOURNAL = "Journal of Archaeological Method and Theory"
+TITLE = "How useful are quantum algorithms for archaeology? Three benchmarked case studies and a usefulness audit"
+JOURNAL = "Archaeological and Anthropological Sciences"
 AUTHOR = "Quoc Chuong Nguyen"
 AFFIL = ("Institute of Fundamental and Applied Sciences, Duy Tan University, Ho Chi Minh City 700000, Vietnam; "
          "Faculty of Natural Sciences, Duy Tan University, Da Nang 550000, Vietnam")
@@ -196,8 +196,18 @@ def main():
     esm1()
     esm_notebooks()
     esm6()
+    build_esm7()
     for p in sorted(OUT.iterdir()):
         print(f"{p.name:12s} {p.stat().st_size / 1024:8.1f} KB")
+
+
+# ---------------------------------------------------------------------------------------------------------- ESM_7
+def build_esm7():
+    src = LAYTON / "site_coordinates" / "site_coordinates.csv"
+    head = [f"# Online Resource 7. Locations of the sites whose data are analysed (degrees, minutes, seconds)",
+            f"# Article: {TITLE}", f"# Journal: {JOURNAL}", f"# Author: {AUTHOR}",
+            f"# Affiliation: {AFFIL}", f"# Corresponding author e-mail: {EMAIL}"]
+    (OUT / "ESM_7.csv").write_text("\n".join(head) + "\n" + src.read_text(encoding="utf-8"), encoding="utf-8")
 
 
 if __name__ == "__main__":

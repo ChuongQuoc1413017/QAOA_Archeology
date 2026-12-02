@@ -1,0 +1,13 @@
+dataset,case,site_or_region,country,reference_point,latitude_DMS,longitude_DMS,data_source,coordinate_reliability,author_check
+compiegne,1,Compiègne,France,nearest modern town,49°25′N,2°50′E,Lacroix (1997),approximate (about ±5 km); modern town centre from a public gazetteer; not field-measured,VERIFY
+boves,1,Boves castle site,France,nearest modern town,49°51′N,2°24′E,Racinet (2002),approximate (about ±5 km); modern town centre from a public gazetteer; not field-measured,VERIFY
+merzbach,1,Merzbach valley (Langweiler/Aldenhovener Platte),Germany,centre of the excavated valley section,50°53′N,6°17′E,Crema et al. (2016),approximate (about ±5 km); not field-measured,VERIFY
+nelson,1,Pueblo San Cristóbal (Galisteo Basin),USA (New Mexico),archaeological site (approximate),35°24′N,105°53′W,Nelson (1916),approximate (about ±10 km); not field-measured,VERIFY
+farah,1,Tell el-Far'ah (South),Israel,archaeological site (approximate),31°17′N,34°29′E,McClellan (1979),approximate (about ±5 km); not field-measured,VERIFY
+mississippi,1,Central Mississippi Valley,USA (Arkansas/Missouri),centroid of the study region,36°00′N,90°15′W,Lipo et al. (2015),regional centroid only; individual assemblage locations in the source,VERIFY
+zuni,1,Zuni region,USA (New Mexico),nearest modern town (Zuni Pueblo),35°04′N,108°51′W,Peeples and Schachner (2012),regional reference point; individual site locations restricted in the source,VERIFY
+munsingen,1,Münsingen-Rain cemetery,Switzerland,nearest modern town,46°52′N,7°34′E,Hodson (1968),approximate (about ±5 km); modern town centre from a public gazetteer; not field-measured,VERIFY
+bornholm,1,Bornholm,Denmark,island centroid,55°08′N,14°55′E,Ørsnes (1966); Nielsen (1988),island centroid only; individual cemeteries in the sources,VERIFY
+pottery_region,3,Romano-British kiln sites (Wales and New Forest),United Kingdom,regional; kiln sites listed in the source,see source,see source,Tubb et al. (1980),not given; regions only,VERIFY
+glass_site,3,Romano-British glass furnace sites,United Kingdom,regional; furnace sites listed in the source,see source,see source,Jackson (1992),not given; sites listed in source,VERIFY
+trb_form,3,Funnel Beaker (TRB) vessels,Denmark,regional; find places listed in the source,see source,see source,Madsen (1988),not given; find places in source,VERIFY
