@@ -1,0 +1,79 @@
+tee: results/run.log: No such file or directory
+
+== pottery_region: n=48, features=9, classes={'Gloucester': np.int64(22), 'Wales': np.int64(16), 'New Forest': np.int64(10)}
+  Majority class         balanced acc 0.333   (0 s)
+  LDA                    balanced acc 0.964   (0 s)
+  Logistic regression    balanced acc 0.963   (5 s)
+  k-NN                   balanced acc 0.964   (1 s)
+  Random forest          balanced acc 0.952   (85 s)
+  RBF-SVM                balanced acc 0.964   (5 s)
+  Quantum kernel SVM     balanced acc 0.950   (8 s)
+
+== glass_site: n=105, features=11, classes={'Leicester': np.int64(59), 'Mancetter': np.int64(46)}
+  Majority class         balanced acc 0.500   (0 s)
+  LDA                    balanced acc 0.896   (0 s)
+  Logistic regression    balanced acc 0.886   (4 s)
+  k-NN                   balanced acc 0.847   (1 s)
+  Random forest          balanced acc 0.852   (84 s)
+  RBF-SVM                balanced acc 0.893   (5 s)
+  Quantum kernel SVM     balanced acc 0.876   (13 s)
+
+== trb_form: n=118, features=16, classes={'Funnel beakers': np.int64(81), 'Bowls': np.int64(21), 'Flasks': np.int64(16)}
+  Majority class         balanced acc 0.333   (0 s)
+  LDA                    balanced acc 0.821   (0 s)
+  Logistic regression    balanced acc 0.870   (7 s)
+  k-NN                   balanced acc 0.667   (1 s)
+  Random forest          balanced acc 0.804   (86 s)
+  RBF-SVM                balanced acc 0.841   (6 s)
+  Quantum kernel SVM     balanced acc 0.724   (14 s)
+
+           task                           model  bal_acc_mean  bal_acc_std  macro_f1_mean
+    glass_site                             LDA         0.896        0.070          0.890
+    glass_site             Logistic regression         0.886        0.070          0.880
+    glass_site                  Majority class         0.500        0.000          0.360
+    glass_site              Quantum kernel SVM         0.876        0.079          0.867
+    glass_site Quantum kernel SVM (1024 shots)         0.868        0.089          0.859
+    glass_site                         RBF-SVM         0.893        0.076          0.884
+    glass_site                   Random forest         0.852        0.078          0.846
+    glass_site                            k-NN         0.847        0.076          0.842
+pottery_region                             LDA         0.964        0.049          0.963
+pottery_region             Logistic regression         0.963        0.051          0.961
+pottery_region                  Majority class         0.333        0.000          0.209
+pottery_region              Quantum kernel SVM         0.950        0.057          0.948
+pottery_region Quantum kernel SVM (1024 shots)         0.952        0.057          0.950
+pottery_region                         RBF-SVM         0.964        0.049          0.963
+pottery_region                   Random forest         0.952        0.062          0.950
+pottery_region                            k-NN         0.964        0.049          0.963
+      trb_form                             LDA         0.821        0.081          0.831
+      trb_form             Logistic regression         0.870        0.067          0.844
+      trb_form                  Majority class         0.333        0.000          0.271
+      trb_form              Quantum kernel SVM         0.724        0.083          0.697
+      trb_form Quantum kernel SVM (1024 shots)         0.673        0.086          0.653
+      trb_form                         RBF-SVM         0.841        0.086          0.814
+      trb_form                   Random forest         0.804        0.080          0.811
+      trb_form                            k-NN         0.667        0.114          0.680
+
+           task                                   comparison  mean_diff_bal_acc     t            p
+pottery_region                  QK-SVM minus Majority class             0.6169 20.35 1.492233e-25
+pottery_region                         QK-SVM minus RBF-SVM            -0.0138 -0.61 5.452528e-01
+pottery_region                             QK-SVM minus LDA            -0.0138 -0.61 5.452528e-01
+pottery_region             QK-SVM minus Logistic regression            -0.0124 -0.53 5.972031e-01
+pottery_region                   QK-SVM minus Random forest            -0.0021 -0.07 9.431856e-01
+pottery_region                            QK-SVM minus k-NN            -0.0138 -0.61 5.452528e-01
+pottery_region QK-SVM minus Quantum kernel SVM (1024 shots)            -0.0022 -0.18 8.568507e-01
+    glass_site                  QK-SVM minus Majority class             0.3765  9.23 2.694858e-12
+    glass_site                         QK-SVM minus RBF-SVM            -0.0164 -0.49 6.293365e-01
+    glass_site                             QK-SVM minus LDA            -0.0196 -0.48 6.356081e-01
+    glass_site             QK-SVM minus Logistic regression            -0.0094 -0.22 8.285228e-01
+    glass_site                   QK-SVM minus Random forest             0.0247  0.61 5.420065e-01
+    glass_site                            QK-SVM minus k-NN             0.0296  0.71 4.824887e-01
+    glass_site QK-SVM minus Quantum kernel SVM (1024 shots)             0.0089  0.29 7.739177e-01
+      trb_form                  QK-SVM minus Majority class             0.3911  8.97 6.496119e-12
+      trb_form                         QK-SVM minus RBF-SVM            -0.1167 -2.03 4.753472e-02
+      trb_form                             QK-SVM minus LDA            -0.0971 -1.54 1.312016e-01
+      trb_form             QK-SVM minus Logistic regression            -0.1455 -2.75 8.367385e-03
+      trb_form                   QK-SVM minus Random forest            -0.0801 -1.32 1.924785e-01
+      trb_form                            QK-SVM minus k-NN             0.0573  0.84 4.075939e-01
+      trb_form QK-SVM minus Quantum kernel SVM (1024 shots)             0.0510  1.34 1.855147e-01
+
+[exited with code 1]

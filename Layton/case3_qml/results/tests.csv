@@ -1,0 +1,22 @@
+task,comparison,mean_diff_bal_acc,t,p
+pottery_region,QK-SVM minus Majority class,0.6169,20.35,1.4922334811980988e-25
+pottery_region,QK-SVM minus RBF-SVM,-0.0138,-0.61,0.545252756608732
+pottery_region,QK-SVM minus LDA,-0.0138,-0.61,0.545252756608732
+pottery_region,QK-SVM minus Logistic regression,-0.0124,-0.53,0.5972031214467366
+pottery_region,QK-SVM minus Random forest,-0.0021,-0.07,0.9431856286333843
+pottery_region,QK-SVM minus k-NN,-0.0138,-0.61,0.545252756608732
+pottery_region,QK-SVM minus Quantum kernel SVM (1024 shots),-0.0022,-0.18,0.8568506958797876
+glass_site,QK-SVM minus Majority class,0.3765,9.23,2.6948582334985238e-12
+glass_site,QK-SVM minus RBF-SVM,-0.0164,-0.49,0.6293364714221118
+glass_site,QK-SVM minus LDA,-0.0196,-0.48,0.6356081123474465
+glass_site,QK-SVM minus Logistic regression,-0.0094,-0.22,0.8285228164314411
+glass_site,QK-SVM minus Random forest,0.0247,0.61,0.5420064834575717
+glass_site,QK-SVM minus k-NN,0.0296,0.71,0.48248870185686166
+glass_site,QK-SVM minus Quantum kernel SVM (1024 shots),0.0089,0.29,0.7739177092557357
+trb_form,QK-SVM minus Majority class,0.3911,8.97,6.496119120216251e-12
+trb_form,QK-SVM minus RBF-SVM,-0.1167,-2.03,0.04753472266417166
+trb_form,QK-SVM minus LDA,-0.0971,-1.54,0.13120156788892356
+trb_form,QK-SVM minus Logistic regression,-0.1455,-2.75,0.008367385307370538
+trb_form,QK-SVM minus Random forest,-0.0801,-1.32,0.19247852597433732
+trb_form,QK-SVM minus k-NN,0.0573,0.84,0.40759390254456684
+trb_form,QK-SVM minus Quantum kernel SVM (1024 shots),0.051,1.34,0.18551468449476485
